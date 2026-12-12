@@ -1,0 +1,23 @@
+{
+  "id": "program",
+  "naslov_u_meniju": "Program",
+  "seo_naslov": "Program kongresa · UReS/ORS 2027",
+  "seo_opis": "Satnica kongresa po danima: plenarna predavanja, sesije, posteri i zajednička sesija lekara i pacijenata. Napravite svoj raspored i dodajte ga u kalendar.",
+  "og_slika": "",
+  "heroj": {
+    "kicker": "",
+    "naslov": "Program",
+    "uvod": "Četiri dana, pet tematskih celina. Satnica je u lokalnom vremenu, sale su u hotelu Zepter."
+  },
+  "sekcije": [
+    {
+      "id": "raspored",
+      "u_meniju": "Moj raspored",
+      "kicker": "Moj raspored",
+      "naslov": "Vaš raspored. | U kalendaru i bez *interneta*.",
+      "uvod": "Sesije koje označite čuvaju se u ovom pregledaču. Prebacite ih u kalendar telefona ili pošaljite kolegi.",
+      "link_tekst": "",
+      "link": ""
+    }
+  ]
+}

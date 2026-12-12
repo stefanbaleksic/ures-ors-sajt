@@ -1,0 +1,12 @@
+// Probna adresa za granu „nacrt“: ures-ors-sajt-nacrt.<nalog>.workers.dev.
+// Pretraživači je ne indeksiraju (build dodaje X-Robots-Tag: noindex u _headers kad je NACRT=1).
+{
+  "name": "ures-ors-sajt-nacrt",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

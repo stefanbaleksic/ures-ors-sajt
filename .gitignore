@@ -1,0 +1,10 @@
+dist/
+__pycache__/
+.DS_Store
+node_modules/
+cms/node_modules/
+cms/dist/
+cms/.wrangler/
+cms/.env*
+!cms/.env.example
+build/

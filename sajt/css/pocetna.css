@@ -1,0 +1,182 @@
+/* 4. SEKCIJE POČETNE
+   Raspored i tipografija sekcija. Komponente (dugmad, pločice, tabovi,
+   oznake, tabele, harmonika, polja) dolaze iz Carbona, ovde se samo ređaju. */
+
+/* 4.1 Naslovna */
+/* Podloga: statičan preliv u bojama gradijenta (vidi se bez WebGL-a i uz isključeno kretanje);
+   preko njega ide Neat WebGL platno (js/gradient.js), pa zatamnjenje radi čitljivosti teksta. */
+.hero{position:relative;overflow:hidden;color:#fff;padding-block:calc(var(--hdr-space) + clamp(3rem,6vw,5rem)) clamp(2.5rem,5vw,4rem);
+  background:radial-gradient(60% 80% at 92% 8%,rgba(58,184,154,.55),transparent 70%),radial-gradient(55% 70% at 70% 100%,rgba(184,24,138,.6),transparent 70%),linear-gradient(120deg,var(--brand-deep) 0%,var(--brand) 100%)}
+.hero__art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity .8s var(--ease-in)}
+.hero__art.is-live{opacity:1}
+/* zrno preko gradijenta: SVG šum, važi i za statičnu rezervu */
+.hero__grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.8;background-size:220px 220px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .9 .9 .9 0 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero__shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,15,51,.62) 0%,rgba(10,15,51,.38) 45%,rgba(10,15,51,.12) 100%)}
+.hero__grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 23rem;gap:3rem 4rem;align-items:end}
+.hero__tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.hero .display{max-width:15ch}
+.hero__org{margin-top:1.5rem;font-size:1.125rem;line-height:1.5;color:rgba(255,255,255,.82);max-width:52ch}
+.hero__when{margin-top:1.5rem;font:500 clamp(1.5rem,2.4vw,1.875rem)/1.2 var(--font-display)}
+.hero .btn-row{margin-top:2rem}
+.hero__panel{border:1px solid var(--cds-border-subtle);background:var(--cds-layer);backdrop-filter:blur(6px);padding:1.5rem}
+.count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:.75rem 0 1.25rem;background:var(--cds-border-subtle);border-block:1px solid var(--cds-border-subtle)}
+.count > div{background:var(--brand-night);padding:1rem .75rem}
+.count b{display:block;font:500 clamp(2.5rem,4vw,3.25rem)/1 var(--font-display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.count span{font-size:.875rem;color:rgba(255,255,255,.72)}
+.points{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:.5rem 0 0;font-size:.875rem}
+.points dt,.points dd{margin:0;padding:.5rem 0;border-top:1px solid var(--cds-border-subtle)}
+.points dd{font:500 1.5rem/1 var(--font-display);text-align:right}
+@media(max-width:66rem){.hero__grid{grid-template-columns:minmax(0,1fr)}}
+
+/* 4.2 Traka tema */
+.ticker{overflow:hidden;white-space:nowrap;background:var(--brand);color:#fff}
+.ticker__track{display:inline-flex;padding-block:.875rem}
+.ticker__track span{font:italic 400 1.375rem/1.2 var(--font-display);padding-inline:1.25rem}
+.ticker__track span::after{content:"";display:inline-block;width:.375rem;height:.375rem;border-radius:50%;background:rgba(255,255,255,.6);margin-left:2.5rem;vertical-align:middle}
+
+/* 4.3 Rokovi (Carbon progress indicator; uspravan ispod 66rem, klasu menja app.js) */
+.timeline .cds--progress{width:100%}
+.timeline .cds--progress-step{min-width:0;overflow:visible}
+.timeline .cds--progress-label{max-width:none;font-family:var(--font-display);font-size:1.25rem;line-height:1.2;white-space:normal;overflow:visible}
+.timeline .cds--progress-optional{font-size:.875rem;color:var(--cds-text-secondary);white-space:normal}
+.timeline .cds--progress-step--current .cds--progress-label{color:var(--cds-interactive)}
+.timeline .cds--progress:not(.cds--progress--vertical) .cds--progress-step-button{flex-wrap:wrap;width:100%;padding-right:1rem}
+.timeline .cds--progress:not(.cds--progress--vertical) .cds--progress-text{flex:1 1 0}
+.timeline .cds--progress:not(.cds--progress--vertical) .cds--progress-optional{position:static;margin-top:.25rem;margin-inline-start:1.5rem}
+.timeline .cds--progress--vertical .cds--progress-step{min-height:4.25rem}
+.timeline .cds--progress--vertical .cds--progress-optional{position:static;inline-size:auto;margin:.125rem 0 .75rem}
+
+/* 4.4 Misija i traka partnera */
+.mission{font:400 clamp(1.5rem,2.6vw,2.125rem)/1.38 var(--font-display);letter-spacing:-.01em;color:var(--cds-text-helper);max-width:44ch;text-wrap:pretty}
+.mission b{font-weight:500;color:var(--cds-text-primary)}
+.partners{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1rem 2rem;align-items:center;margin-top:clamp(2.5rem,5vw,4rem);padding-block:1.5rem;border-block:1px solid var(--cds-border-subtle)}
+.partners__label{font:600 .75rem/1.3 var(--font-text);letter-spacing:.14em;text-transform:uppercase;color:var(--cds-text-helper)}
+.partners__list{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.25rem 1.75rem;list-style:none;margin:0;padding:0}
+.partners__list li{display:flex;flex-direction:column;gap:.125rem}
+/* dok ne stignu logotipi: znak u sivoj, u boji kad se pređe mišem */
+.partners__list b{font:600 1.125rem/1.15 var(--font-display);letter-spacing:-.01em;color:var(--cds-text-helper);transition:color .16s var(--ease)}
+.partners__list li:hover b{color:var(--cds-link-primary)}
+.partners__list span{font-size:.75rem;color:var(--cds-text-helper)}
+@media(max-width:66rem){.partners{grid-template-columns:minmax(0,1fr)}.partners__list{justify-content:flex-start}}
+
+/* 4.5 Reč dobrodošlice */
+.welcome{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem 4rem;align-items:start}
+.welcome__quote{margin:0;font:400 clamp(1.625rem,2.9vw,2.5rem)/1.22 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+.welcome__quote::before{content:"";display:block;width:3rem;height:.25rem;background:var(--cds-interactive);margin-bottom:1.5rem}
+.welcome__sig{display:flex;gap:1rem;align-items:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--cds-border-subtle)}
+.avatar{flex:none;display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--cds-interactive);color:var(--cds-background);font:500 1.25rem/1 var(--font-display)}
+@media(max-width:66rem){.welcome{grid-template-columns:minmax(0,1fr)}}
+
+/* 4.6 Ishodi (kobalt pojas) */
+.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.5rem;counter-reset:o;list-style:none;margin:0;padding:0}
+.outcomes li{counter-increment:o;padding:1.5rem 0 1.75rem;border-top:1px solid var(--cds-border-subtle)}
+.outcomes li::before{content:counter(o,decimal-leading-zero);display:block;font:500 2.5rem/1 var(--font-display);opacity:.72;margin-bottom:.75rem}
+.outcomes p{margin-top:.5rem;color:var(--cds-text-secondary)}
+@media(max-width:66rem){.outcomes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:42rem){.outcomes{grid-template-columns:minmax(0,1fr)}}
+
+/* 4.7a Kolone sa linijom iznad (kome je namenjen) */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem 2rem}
+.pillar{display:flex;flex-direction:column;padding-top:1.5rem;border-top:1px solid var(--cds-border-strong)}
+.pillar > svg{fill:var(--cds-link-primary);margin-bottom:1.25rem}
+.pillar p{margin:.625rem 0 1.25rem;color:var(--cds-text-secondary);flex:1}
+@media(max-width:66rem){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:42rem){.pillars{grid-template-columns:minmax(0,1fr);gap:2.25rem}}
+
+/* 4.7 Pločice sa strelicom (novosti) */
+.tile-link{display:flex;flex-direction:column;gap:.5rem;min-height:11.5rem;padding:1.25rem 1.25rem 3.25rem;position:relative;text-decoration:none;color:var(--cds-text-primary)}
+.tile-link p{color:var(--cds-text-secondary)}
+.tile-link__go{position:absolute;inset-inline:1.25rem;bottom:1.125rem;display:flex;justify-content:space-between;align-items:center;font-size:.875rem;font-weight:600;color:var(--cds-link-primary)}
+.tile-link__go svg{fill:currentColor;transition:transform .16s var(--ease)}
+.tile-link:hover .tile-link__go svg{transform:translateX(.25rem)}
+
+/* 4.8 Program po danima (Carbon tabs + redovi) */
+.dayrows{border:1px solid var(--cds-border-subtle);border-top:0;background:var(--cds-layer);padding:.5rem 1.5rem 1.5rem}
+.dayrows__theme{padding:1rem 0 .5rem}
+.dayrow{display:grid;grid-template-columns:6.5rem minmax(0,1fr) auto;gap:.5rem 1.5rem;align-items:start;padding:1.125rem 0;border-top:1px solid var(--cds-border-subtle)}
+.dayrow__time{font:500 1.75rem/1 var(--font-display);color:var(--figure);font-variant-numeric:tabular-nums}
+.dayrow p{margin-top:.25rem;color:var(--cds-text-secondary)}
+.dayrow__meta{display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;font-size:.875rem;color:var(--cds-text-helper)}
+.dayrows__more{margin-top:1.25rem}
+@media(max-width:42rem){.dayrows{padding-inline:1rem}.dayrow{grid-template-columns:4rem minmax(0,1fr)}.dayrow__time{font-size:1.375rem}.dayrow__meta{grid-column:2;flex-direction:row;align-items:center;flex-wrap:wrap}}
+
+/* 4.9 Predavači */
+.speaker{padding:1.25rem;height:100%}
+.speaker__head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1rem;cursor:pointer}
+.speaker .h3{margin-top:.25rem}
+.speaker__who{margin-top:.75rem;font-weight:600}
+.speaker__more{align-self:start;margin:-.5rem -.5rem 0 0}
+.speaker__more svg{transition:transform .2s var(--ease)}
+.speaker__more[aria-expanded="true"] svg{transform:rotate(45deg)}
+.speaker__bio{margin:1.25rem 0 0 4.5rem;padding-top:1rem;border-top:1px solid var(--cds-border-subtle);color:var(--cds-text-secondary)}
+.speaker__bio .kicker{margin:0 0 .375rem;color:var(--cds-text-helper)}
+.speaker__bio p + .kicker{margin-top:1rem}
+@media(max-width:42rem){.speaker__bio{margin-left:0}}
+
+/* 4.10 Brojke */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--cds-border-subtle);border-block:1px solid var(--cds-border-subtle)}
+.stats > div{background:var(--cds-background);padding:1.75rem 1.25rem 1.5rem 0}
+.stats > div + div{padding-inline-start:1.5rem}
+.stats span{display:block;margin-top:.5rem;color:var(--cds-text-secondary)}
+@media(max-width:66rem){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats > div:last-child{grid-column:1/-1}.stats > div,.stats > div + div{padding:1.25rem 1rem 1.25rem 0}.stats > div:nth-child(even){padding-inline-start:1rem}}
+
+/* 4.11 Kotizacija */
+.fee{display:flex;flex-direction:column;padding:1.5rem;height:100%}
+.fee__price{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .75rem;margin-top:1.25rem}
+.fee__list{list-style:none;margin:1.25rem 0 1.5rem;padding:1rem 0 0;border-top:1px solid var(--cds-border-subtle);flex:1}
+.fee__list li{display:grid;grid-template-columns:1.5rem minmax(0,1fr);padding:.25rem 0}
+.fee__list svg{fill:var(--cds-interactive);margin-top:.25rem}
+.fee__list .is-off{color:var(--cds-text-helper)}
+.fee__list .is-off svg{fill:currentColor}
+.fee .cds--btn{width:100%;max-width:none}
+.fee--featured{outline:2px solid var(--cds-interactive);outline-offset:-2px}
+.steps{display:flex;flex-wrap:wrap;gap:.75rem 2.5rem;list-style:none;margin:1.5rem 0 .75rem;padding:0;counter-reset:s;color:var(--cds-text-secondary)}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);font:500 1.375rem/1 var(--font-display);color:var(--figure);margin-right:.5rem}
+
+/* 4.12 Tabela paketa (Carbon data table) */
+.packages th:not(:first-child),.packages td:not(:first-child){text-align:center}
+.packages th b{display:block;font:500 1.375rem/1.2 var(--font-display);color:var(--cds-text-primary);white-space:nowrap}
+.packages td svg{fill:var(--cds-interactive);vertical-align:middle}
+.packages .cds--data-table thead th{height:auto;padding-block:.75rem;vertical-align:bottom}
+@media(max-width:42rem){.packages .cds--data-table th,.packages .cds--data-table td{padding-inline:.5rem}}
+
+/* 4.13 Česta pitanja (Carbon accordion) */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2rem 4rem}
+.faq .cds--accordion__title{font:500 1.25rem/1.3 var(--font-display);padding-block:.375rem}
+.faq .cds--accordion__content{color:var(--cds-text-secondary);max-width:70ch;padding-inline-end:1rem}
+.faq .cds--accordion__content ul{margin:.5rem 0;padding-left:1.25rem;list-style:disc}
+.faq .cds--accordion__content p + p{margin-top:.5rem}
+@media(max-width:66rem){.faq{grid-template-columns:minmax(0,1fr)}}
+
+/* 4.14 Sponzori */
+.ranks > div{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:.5rem 2rem;align-items:center;padding:1.5rem 0;border-top:1px solid var(--cds-border-subtle)}
+.ranks > div:last-child{border-bottom:1px solid var(--cds-border-subtle)}
+.ranks ul{display:flex;flex-wrap:wrap;gap:.75rem 3rem;list-style:none;margin:0;padding:0}
+.ranks li{font:500 1.375rem/1.2 var(--font-display)}
+.ranks .is-general li{font-size:clamp(1.75rem,3.2vw,2.5rem);letter-spacing:-.015em}
+.ranks .is-gold li{font-size:clamp(1.5rem,2.4vw,1.875rem)}
+.ranks .is-small li{font-size:1.125rem}
+@media(max-width:42rem){.ranks > div{grid-template-columns:minmax(0,1fr)}.ranks ul{gap:.5rem 1.75rem}}
+
+/* 4.15 Prijava na novosti */
+.signup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 4rem;align-items:start}
+.signup__row{display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap}
+.signup__row > .cds--form-item{flex:1 1 15rem}
+.signup__ok{min-height:1.5rem;margin-top:.75rem;font-weight:600}
+.signup .cds--label,.signup .cds--form__helper-text{color:var(--cds-text-secondary)}
+.signup .cds--select-option{color:#161616}
+@media(max-width:66rem){.signup{grid-template-columns:minmax(0,1fr)}}
+
+/* 4.16 Sitne korekcije Carbon komponenti u kontekstu */
+.hero__tags .cds--tag{max-inline-size:none;margin:0}
+.hero__tags .cds--tag__label{overflow:visible;text-overflow:clip}
+.timeline .cds--progress--vertical .cds--progress-line{inline-size:1px;min-inline-size:0;max-inline-size:1px}
+.timeline .cds--progress--vertical .cds--progress-step-button{inline-size:100%;min-inline-size:0}
+
+/* 4.17 Traka tema: dugme za zaustavljanje (WCAG 2.2.2) */
+.ticker{position:relative}
+.ticker__pause{position:absolute;inset-block:0;inset-inline-end:0;z-index:1;display:flex;align-items:center;gap:.375rem;padding-inline:1rem;border:0;background:var(--brand);color:#fff;font:600 .8125rem/1 var(--font-text);cursor:pointer;box-shadow:-1.5rem 0 1.5rem var(--brand)}
+.ticker__pause:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.ticker.is-paused .ticker__track{animation-play-state:paused}

@@ -1,0 +1,701 @@
+# Pages CMS (https://pagescms.org) za sajt kongresa UReS/ORS 2027.
+# Organizator menja sadržaj kroz obrasce u pregledaču; svaka izmena je commit u ovom repou,
+# a GitHub Actions zatim pravi i objavljuje sajt (.github/workflows/objava.yml).
+#
+# Gde je šta:
+#   sadrzaj/*.json            podaci kongresa (jedan fajl = jedna stavka u meniju CMS-a)
+#   sadrzaj/stranice/*.json   SEO, heroj i naslovi sekcija za svaku stranicu sajta
+#   sadrzaj/vesti/*.md        novosti, jedna vest = jedan fajl
+#   alati/build.py            od sadržaja pravi js/data.js i js/podaci.js i upisuje tekstove u index.html
+#
+# Pravila za urednike (ista su i u pomoći polja):
+#   Naslovi: „|“ je novi red, *reč* je istaknuta kurzivom u kobalt boji. Primer: Četiri dana. | Pet tematskih *celina*.
+#   Datumi su u obliku 2027-10-13, vreme 15:00 (lokalno, Beograd).
+#   Uputstvo: CMS.md
+
+# Polja koja CMS ne poznaje ostaju u fajlu pri čuvanju (nema tihog brisanja podataka koje koristi build).
+settings:
+  content:
+    merge: true
+
+# Dugme u bočnom meniju: grana „nacrt“ prelazi na sajt (.github/workflows/objavi-nacrt.yml).
+actions:
+  - name: objavi
+    label: Objavi nacrt na sajt
+    icon: Rocket01
+    workflow: objavi-nacrt.yml
+    ref: main
+    scope: sidebar
+    confirm: { title: 'Objaviti sve izmene iz nacrta na sajt?', button: Objavi }
+
+media:
+  - name: slike
+    label: Slike (logotipi, fotografije, OG slike)
+    input: sajt/img/cms
+    output: /img/cms
+    rename: safe
+    categories: [image]
+  - name: dokumenti
+    label: Dokumenti (program, zbornik, uputstva u PDF-u)
+    input: sajt/dokumenti
+    output: /dokumenti
+    rename: safe
+    categories: [document]
+
+# ------------------------------------------------------------------ zajednički delovi obrazaca
+components:
+  naslov-sa-akcentom:
+    type: string
+    label: Naslov
+    description: '„|“ = novi red, *reč* = istaknuto kurzivom. Primer: Četiri dana. | Pet tematskih *celina*.'
+
+  seo:
+    type: object
+    label: Pretraživači i deljenje (SEO)
+    fields:
+      - name: seo_naslov
+        label: Naslov za Google i karticu pregledača
+        type: string
+        description: Do 60 znakova. Naziv kongresa se ne dodaje sam.
+        pattern: { regex: '^.{0,70}$', message: 'Najviše 70 znakova.' }
+      - name: seo_opis
+        label: Opis za Google i deljenje
+        type: text
+        description: Jedna do dve rečenice, do 160 znakova.
+        pattern: { regex: '^[\s\S]{0,160}$', message: 'Najviše 160 znakova.' }
+      - name: og_slika
+        label: Slika za deljenje (Facebook, LinkedIn, X)
+        type: image
+        description: 1200 × 630 px. Prazno = zajednička slika kongresa.
+        options: { media: slike }
+
+  osoba:
+    type: object
+    fields:
+      - { name: ime, label: Ime i zvanje, type: string, required: true }
+      - { name: uloga, label: Uloga, type: string }
+      - { name: ustanova, label: Ustanova, type: string }
+
+# ------------------------------------------------------------------ sadržaj (redosled = meni CMS-a)
+content:
+  # ================================================================ KONGRES
+  - name: kongres
+    label: Kongres (osnovni podaci)
+    description: Naziv, datumi, mesto, organizatori i kontakti. Odavde se pune heroj, odbrojavanje, kalendar i Google podaci o događaju.
+    type: file
+    path: sadrzaj/kongres.json
+    format: json
+    fields:
+      - { name: naziv, label: Pun naziv, type: string, required: true }
+      - { name: naziv_kratko, label: 'Kratak naziv (npr. UReS/ORS 2027)', type: string, required: true }
+      - { name: naziv_en, label: Naziv na engleskom, type: string }
+      - { name: nadnaslov, label: 'Nadnaslov u heroju (npr. Godišnji kongres)', type: string }
+      - { name: izdanje, label: 'Vrsta kongresa (npr. Nacionalni kongres sa međunarodnim učešćem)', type: string }
+      - { name: opis, label: 'Opis kongresa (Google, llms.txt; dve rečenice)', type: text }
+      - { name: opis_en, label: Opis na engleskom, type: text }
+      - { name: url_sajta, label: Adresa sajta, type: string, required: true, description: 'Bez kose crte na kraju. Koristi se za SEO, mapu sajta i deljenje.' }
+      - { name: datum_od, label: Prvi dan, type: date, required: true }
+      - { name: vreme_od, label: 'Početak prvog dana (npr. 15:00)', type: string, required: true, pattern: { regex: '^\d{2}:\d{2}$', message: 'Oblik 15:00' } }
+      - { name: datum_do, label: Poslednji dan, type: date, required: true }
+      - { name: vreme_do, label: 'Kraj poslednjeg dana (npr. 14:00)', type: string, pattern: { regex: '^\d{2}:\d{2}$', message: 'Oblik 14:00' } }
+      - { name: vremenska_zona, label: Vremenska zona, type: string, default: Europe/Belgrade, hidden: true }
+      - { name: datum_tekst, label: 'Datum kako se ispisuje (npr. 13–16. oktobar 2027)', type: string, required: true }
+      - { name: datum_tekst_en, label: 'Datum na engleskom (npr. 13–16 October 2027)', type: string }
+      - name: mesto
+        label: Mesto održavanja
+        type: object
+        fields:
+          - { name: naziv, label: 'Naziv (npr. Hotel Zepter)', type: string, required: true }
+          - { name: adresa, label: Ulica i broj, type: string }
+          - { name: grad, label: Grad, type: string, required: true }
+          - { name: postanski_broj, label: Poštanski broj, type: string }
+          - { name: drzava, label: 'Država (kod, npr. RS)', type: string, default: RS }
+          - name: geo
+            label: Koordinate (za mapu i Google)
+            type: object
+            fields:
+              - { name: lat, label: Geografska širina, type: number }
+              - { name: lon, label: Geografska dužina, type: number }
+          - { name: mapa_url, label: Link na mapu (OpenStreetMap ili Google), type: string }
+      - name: organizatori
+        label: Organizatori
+        type: object
+        list: true
+        fields:
+          - { name: naziv, label: Pun naziv, type: string, required: true }
+          - { name: skraceno, label: 'Skraćeno (npr. UReS)', type: string }
+          - { name: uloga, label: 'Uloga (Organizator, Suorganizator)', type: string }
+          - { name: url, label: Sajt, type: string }
+      - name: tehnicki_organizator
+        label: Tehnički organizator
+        type: object
+        fields:
+          - { name: naziv, label: Naziv, type: string }
+          - { name: url, label: Sajt, type: string }
+          - { name: email, label: E-pošta, type: string }
+      - name: kontakti
+        label: Kontakti na sajtu
+        type: object
+        list: true
+        fields:
+          - { name: tema, label: 'Za šta (npr. Naučni program)', type: string, required: true }
+          - { name: email, label: E-pošta, type: string, required: true }
+      - { name: registracija_url, label: 'Link na formular za registraciju (Mondorama)', type: string, description: 'Prazno = koristi se registracija na sajtu.' }
+      - { name: sazeci_url, label: Link na formular za sažetke, type: string, description: 'Prazno = koristi se prijava sažetka na sajtu.' }
+      - name: akreditacija
+        label: Akreditacija i bodovi
+        type: object
+        fields:
+          - { name: ustanova, label: Ko akredituje, type: string }
+          - { name: evidencioni_broj, label: Evidencioni broj, type: string }
+          - name: bodovi
+            label: Bodovi po vrsti učešća
+            type: object
+            list: true
+            fields:
+              - { name: uloga, label: Vrsta učešća, type: string, required: true }
+              - { name: bodovi, label: Bodovi, type: number, required: true }
+      - name: drustvene_mreze
+        label: Društvene mreže
+        type: object
+        list: true
+        fields:
+          - name: mreza
+            label: Mreža
+            type: select
+            options: { values: [Facebook, Instagram, LinkedIn, X, YouTube] }
+          - { name: url, label: Adresa profila, type: string, required: true }
+      - name: seo
+        label: Podrazumevani SEO (kad stranica nema svoj)
+        type: object
+        fields:
+          - { name: naslov, label: Naslov, type: string }
+          - { name: opis, label: Opis (do 160 znakova), type: text }
+          - { name: og_slika, label: Slika za deljenje (1200 × 630), type: image, options: { media: slike } }
+      - { name: napomena_primer, label: 'Napomena „podaci su primer“ (prazno = ne prikazuje se)', type: string }
+      - { name: indeksiranje, label: 'Pretraživači smeju da indeksiraju sajt (uključiti tek na pravom domenu)', type: boolean, default: false }
+      - { name: bezbednost_kontakt, label: 'E-pošta za prijavu bezbednosnih propusta (security.txt)', type: string }
+
+  - name: rokovi
+    label: Rokovi
+    description: Traka sa rokovima na početnoj i spisak rokova sa statusom na stranici Registracija.
+    type: file
+    path: sadrzaj/rokovi.json
+    format: json
+    fields:
+      - name: rokovi
+        label: Rokovi (redom)
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.naziv}' } }
+        fields:
+          - { name: naziv, label: Naziv, type: string, required: true }
+          - { name: od, label: Od, type: date, description: 'Za jedan dan (npr. Otvaranje prijava) popunite samo Od.' }
+          - { name: do, label: Do, type: date, description: 'Za rok „do“ (npr. Odluka o sažecima) popunite samo Do.' }
+          - { name: prikaz, label: 'Kako se ispisuje (npr. decembar 2026; prazno = iz datuma)', type: string }
+          - { name: na_pocetnoj, label: Prikaži i na traci na početnoj, type: boolean, default: true }
+
+  # ================================================================ PROGRAM
+  - name: meni-program
+    label: Program i predavači
+    type: group
+    items:
+      - name: program
+        label: Program (dani, sesije, predavanja)
+        description: Satnica, filteri, Moj raspored, predavači i kalendar prave se odavde.
+        type: file
+        path: sadrzaj/program.json
+        format: json
+        fields:
+          - name: dani
+            label: Dani
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.datum} · {fields.tema}' } }
+            fields:
+              - { name: datum, label: Datum, type: date, required: true, description: Naziv dana (Sreda) i datum za prikaz prave se sami. }
+              - { name: tema, label: Tema dana, type: string, required: true }
+              - name: sesije
+                label: Sesije
+                type: object
+                list: { collapsible: { collapsed: true, summary: '{fields.od} · {fields.naslov}' } }
+                fields:
+                  - { name: id, label: 'Oznaka (s1, s2… jedinstvena, ne menjati posle objave jer je čuva „Moj raspored“)', type: string, required: true, pattern: { regex: '^s\d+$', message: 'Oblik s12' } }
+                  - { name: od, label: Od, type: string, required: true, pattern: { regex: '^\d{2}:\d{2}$', message: 'Oblik 09:00' } }
+                  - { name: do, label: Do, type: string, required: true, pattern: { regex: '^\d{2}:\d{2}$', message: 'Oblik 10:30' } }
+                  - name: vrsta
+                    label: Vrsta
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - { value: plen, label: Plenarna predavanja }
+                        - { value: usm, label: Usmena saopštenja }
+                        - { value: pos, label: Poster prezentacije }
+                        - { value: ors, label: Program ORS-a }
+                        - { value: zaj, label: Zajednička sesija }
+                        - { value: op, label: 'Opšte (otvaranje, zatvaranje)' }
+                        - { value: br, label: 'Pauza (kafa, ručak)' }
+                  - { name: sala, label: Sala, type: string, description: 'Prazno za pauze.' }
+                  - { name: naslov, label: Naslov sesije, type: string, required: true }
+                  - { name: kratak_naziv, label: 'Kratak naziv za oznaku (npr. Program ORS-a)', type: string }
+                  - { name: napomena, label: 'Napomena ispod naslova (npr. 10 minuta izlaganja i 5 diskusije)', type: text }
+                  - name: moderatori
+                    label: Moderatori
+                    type: string
+                    list: true
+                  - name: predavanja
+                    label: Predavanja u sesiji
+                    type: object
+                    list: { collapsible: { collapsed: true, summary: '{fields.oznaka} · {fields.naslov}' } }
+                    fields:
+                      - { name: oznaka, label: 'Oznaka (npr. PL 01)', type: string }
+                      - { name: naslov, label: Naslov predavanja, type: string, required: true }
+                      - { name: predavac, label: 'Predavač (zvanje i ime; prazno = „Predavač će biti objavljen“)', type: string }
+                      - { name: ustanova, label: 'Ustanova i grad', type: string }
+                      - { name: iz_inostranstva, label: Gost iz inostranstva, type: boolean }
+                      - name: jezik
+                        label: Jezik predavanja
+                        type: select
+                        default: sr
+                        options: { values: [{ value: sr, label: Srpski }, { value: en, label: Engleski }] }
+                      - { name: fotografija, label: Fotografija predavača (kvadratna), type: image, options: { media: slike } }
+                      - { name: sazetak, label: Sažetak predavanja (3 do 4 rečenice), type: text }
+                      - { name: biografija, label: 'Biografija (zvanje, ustanova, uža oblast)', type: text }
+          - name: teme
+            label: 'Teme kongresa (traka na početnoj i filter)'
+            type: string
+            list: true
+          - name: vrste
+            label: Nazivi vrsta sesija (napredno)
+            type: object
+            list: true
+            fields:
+              - { name: id, label: Oznaka, type: string, readonly: true }
+              - { name: naziv, label: Naziv u filteru i legendi, type: string }
+              - { name: boja, label: Boja oznake (Carbon), type: string, readonly: true }
+
+      - name: odbori
+        label: Odbori
+        type: file
+        path: sadrzaj/odbori.json
+        format: json
+        fields:
+          - name: odbori
+            label: Odbori
+            type: object
+            list: { collapsible: { collapsed: false, summary: '{fields.naziv}' } }
+            fields:
+              - { name: naziv, label: 'Naziv (npr. Organizacioni odbor)', type: string, required: true }
+              - { name: clanovi, label: Članovi, component: osoba, list: true }
+
+  # ================================================================ REGISTRACIJA
+  - name: kotizacije
+    label: Kotizacije i paketi
+    description: Cene na početnoj, tabela paketa i obračun u registraciji.
+    type: file
+    path: sadrzaj/kotizacije.json
+    format: json
+    fields:
+      - { name: rana_do, label: Rana cena važi do (uključujući taj dan), type: date, required: true }
+      - { name: redovna_do, label: Redovna cena važi do, type: date, required: true }
+      - { name: valuta, label: Valuta, type: string, default: EUR, readonly: true }
+      - { name: kurs_primer, label: 'Kurs za primer obračuna u dinarima (srednji kurs NBS)', type: number }
+      - { name: napomena, label: Napomena o plaćanju i PDV-u, type: text }
+      - { name: napomena_paketi, label: Napomena ispod tabele paketa, type: text }
+      - name: kategorije
+        label: Kategorije i paketi
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.naziv} · {fields.rana} €' } }
+        fields:
+          - { name: id, label: 'Oznaka (spec, spz, stud…; ne menjati)', type: string, required: true }
+          - { name: naziv, label: Naziv u registraciji, type: string, required: true }
+          - { name: naziv_en, label: Naziv na engleskom, type: string }
+          - { name: opis, label: Kratak opis, type: string }
+          - { name: rana, label: Rana cena (€), type: number, required: true }
+          - { name: redovna, label: Redovna cena (€), type: number }
+          - { name: na_licu_mesta, label: 'Cena na licu mesta (€; prazno = ne može na licu mesta)', type: number }
+          - { name: potvrda_ustanove, label: 'Traži potvrdu (ustanova, indeks)', type: boolean }
+          - { name: broj_licence, label: Traži broj licence, type: boolean }
+          - { name: vecera_doplata, label: 'Doplata za večeru (€; prazno = uključena)', type: number }
+          - { name: smestaj_cena, label: 'Smeštaj u paketu (€, deo cene sa PDV-om 10%)', type: number }
+          - { name: doplata_jednokrevetna, label: Doplata za jednokrevetnu sobu (€), type: number }
+          - { name: prevoz, label: Uključen organizovan prevoz, type: boolean }
+          - { name: na_pocetnoj, label: Kartica na početnoj, type: boolean }
+          - { name: naziv_na_pocetnoj, label: Naslov kartice na početnoj, type: string }
+          - { name: opis_na_pocetnoj, label: 'Opis na kartici (prazno = kratak opis odozgo)', type: string }
+          - { name: napomena_na_pocetnoj, label: 'Red ispod cene kad nema cene na licu mesta (npr. Broj mesta ograničen na 60)', type: string }
+          - { name: ukljuceno, label: Šta je uključeno (stavke na kartici), type: string, list: true }
+
+  # ================================================================ NOVOSTI I PITANJA
+  - name: vesti
+    label: Novosti
+    description: Najnovije tri istaknute vesti stoje na početnoj.
+    type: collection
+    path: sadrzaj/vesti
+    format: yaml-frontmatter
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [naslov, datum, oznaka]
+      primary: naslov
+      sort: [datum]
+      default: { sort: datum, order: desc }
+      search: [naslov, izvod]
+    fields:
+      - { name: naslov, label: Naslov, type: string, required: true }
+      - { name: datum, label: Datum objave, type: date, required: true }
+      - { name: izvod, label: Kratak tekst na kartici (jedna do dve rečenice), type: text, required: true }
+      - { name: oznaka, label: 'Oznaka (npr. Rokovi, Sažeci, Smeštaj)', type: string }
+      - { name: link, label: 'Link sa kartice (npr. #rokovi, #smestaj ili adresa drugog sajta)', type: string }
+      - { name: istaknuto, label: Prikaži na početnoj, type: boolean, default: true }
+      - { name: slika, label: Slika (nije obavezna), type: image, options: { media: slike } }
+      - { name: body, label: Ceo tekst (za buduću stranicu vesti), type: rich-text, options: { media: slike } }
+
+  - name: faq
+    label: Česta pitanja
+    type: file
+    path: sadrzaj/faq.json
+    format: json
+    fields:
+      - name: pitanja
+        label: Pitanja (redom kao na sajtu)
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.pitanje}' } }
+        fields:
+          - { name: pitanje, label: Pitanje, type: string, required: true }
+          - { name: odgovor, label: Odgovor, type: rich-text, required: true, options: { format: html } }
+          - { name: id, label: 'Sidro za link (napredno, npr. faq-sponzori)', type: string }
+
+  # ================================================================ SMEŠTAJ, ARHIVA, SPONZORI
+  - name: smestaj
+    label: Smeštaj i putovanje
+    type: file
+    path: sadrzaj/smestaj.json
+    format: json
+    fields:
+      - { name: blok_soba_do, label: Blok soba važi do, type: date }
+      - name: hoteli
+        label: Hoteli
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.naziv}' } }
+        fields:
+          - { name: naziv, label: 'Naziv (bez reči „Hotel“)', type: string, required: true }
+          - { name: zvezdice, label: Zvezdice, type: number }
+          - { name: opis, label: Kratak opis, type: string }
+          - { name: do_sala, label: 'Udaljenost do sala (npr. oko 400 m)', type: string }
+          - { name: cena_nocenja, label: 'Noćenje po osobi, dvokrevetna (npr. 72 €)', type: string }
+          - { name: glavni, label: U ovom hotelu su sale, type: boolean }
+          - { name: sajt, label: Sajt hotela, type: string }
+      - name: putevi
+        label: Kako stići
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.naslov}' } }
+        fields:
+          - name: ikona
+            label: Ikona
+            type: select
+            options: { values: [{ value: car, label: Automobil }, { value: bus, label: Autobus }, { value: train, label: Voz }, { value: plane, label: Avion }] }
+          - { name: naslov, label: Naslov, type: string, required: true }
+          - { name: tekst, label: Tekst, type: text }
+
+  - name: arhiva
+    label: Arhiva i nagrade
+    type: file
+    path: sadrzaj/arhiva.json
+    format: json
+    fields:
+      - name: kongresi
+        label: Prethodni kongresi (najnoviji prvi)
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.godina} · {fields.mesto}' } }
+        fields:
+          - { name: godina, label: Godina, type: string, required: true }
+          - { name: mesto, label: Mesto, type: string }
+          - { name: teme, label: Teme, type: string }
+          - { name: sajt, label: Sajt kongresa, type: string }
+          - { name: program_pdf, label: Program (PDF), type: file, options: { media: dokumenti } }
+          - { name: zbornik_pdf, label: Zbornik radova (PDF), type: file, options: { media: dokumenti } }
+      - { name: nagrade_godina, label: Godina dodele nagrada, type: string }
+      - name: nagrade
+        label: Nagrade
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.naziv}' } }
+        fields:
+          - { name: naziv, label: Nagrada, type: string, required: true }
+          - { name: napomena, label: 'Dodatak (npr. do 40 godina)', type: string }
+          - { name: dobitnik, label: Dobitnik, type: string }
+          - { name: ustanova, label: Ustanova, type: string }
+
+  - name: sponzori
+    label: Pokrovitelji i sponzori
+    type: file
+    path: sadrzaj/sponzori.json
+    format: json
+    fields:
+      - name: pokrovitelji
+        label: Pokrovitelji i akreditacija
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.naziv}' } }
+        fields:
+          - { name: naziv, label: Pun naziv, type: string, required: true }
+          - { name: kratko, label: Kratak naziv (traka „U saradnji sa“), type: string }
+          - { name: uloga, label: 'Uloga (Pokrovitelj, Akreditacija)', type: string }
+          - { name: url, label: Sajt, type: string }
+          - { name: logo, label: 'Logo (SVG ili PNG, providna pozadina)', type: image, options: { media: slike } }
+      - name: sponzori
+        label: Sponzori i izlagači
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.naziv} · {fields.rang}' } }
+        fields:
+          - { name: naziv, label: Naziv, type: string, required: true }
+          - name: rang
+            label: Rang
+            type: select
+            required: true
+            options:
+              values:
+                - { value: generalni, label: Generalni sponzor }
+                - { value: zlatni, label: Zlatni sponzor }
+                - { value: srebrni, label: Srebrni sponzor }
+                - { value: bronzani, label: Bronzani sponzor }
+                - { value: izlagac, label: Izlagač }
+          - { name: url, label: Sajt, type: string }
+          - { name: logo, label: 'Logo (SVG ili PNG, providna pozadina)', type: image, options: { media: slike } }
+      - { name: napomena, label: 'Napomena ispod spiska (prazno = bez napomene)', type: string }
+      - { name: rok_za_sponzore, label: Rok za prijavu sponzora, type: date }
+      - { name: kontakt_email, label: E-pošta za ponude, type: string }
+      - name: publika
+        label: Publika prošlog kongresa (udeo u %)
+        type: object
+        list: true
+        fields:
+          - { name: grupa, label: Grupa, type: string, required: true }
+          - { name: udeo, label: Udeo (%), type: number, required: true }
+      - name: paketi
+        label: Tabela paketa
+        type: object
+        fields:
+          - { name: nazivi, label: Nazivi kolona, type: string, list: true }
+          - name: redovi
+            label: Redovi
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.stavka}' } }
+            fields:
+              - { name: stavka, label: Stavka, type: string, required: true }
+              - { name: zlatni, label: Zlatni, type: string }
+              - { name: srebrni, label: Srebrni, type: string }
+              - { name: bronzani, label: Bronzani, type: string }
+      - name: standovi
+        label: Štandovi u holu (raspored na planu je u kodu)
+        type: object
+        list: true
+        fields:
+          - { name: oznaka, label: Oznaka, type: string, readonly: true }
+          - { name: m2, label: Površina (m²), type: number, readonly: true }
+          - name: status
+            label: Status
+            type: select
+            options: { values: [{ value: free, label: Slobodno }, { value: opt, label: 'Opcija, čeka potvrdu' }, { value: res, label: Rezervisano }] }
+          - { name: namena, label: 'Namena (Zlatni, Srebrni, Bronzani, Štand)', type: string }
+      - { name: cena_standa_4m2, label: Cena štanda 4 m² bez paketa, type: string }
+      - name: pojedinacno
+        label: Pojedinačne stavke
+        type: object
+        list: true
+        fields:
+          - { name: stavka, label: Stavka, type: string, required: true }
+          - { name: cena, label: 'Cena (npr. 1.500 €)', type: string }
+      - { name: napomena_cene, label: Napomena uz cene, type: string }
+
+  # ================================================================ STRANICE (SEO, heroj, naslovi sekcija)
+  - name: meni-stranice
+    label: Stranice (SEO i naslovi)
+    type: group
+    items:
+      - name: stranica-pocetna
+        label: Početna
+        type: file
+        path: sadrzaj/stranice/pocetna.json
+        format: json
+        fields:
+          - &id { name: id, label: Stranica, type: string, readonly: true, hidden: true }
+          - &meni { name: naslov_u_meniju, label: Naziv u meniju i kartici pregledača, type: string }
+          - &seo1 { name: seo_naslov, label: 'SEO: naslov za Google (do 60 znakova)', type: string, pattern: { regex: '^.{0,70}$', message: 'Najviše 70 znakova.' } }
+          - &seo2 { name: seo_opis, label: 'SEO: opis za Google i deljenje (do 160 znakova)', type: text, pattern: { regex: '^[\s\S]{0,160}$', message: 'Najviše 160 znakova.' } }
+          - &seo3 { name: og_slika, label: 'Slika za deljenje (1200 × 630; prazno = zajednička)', type: image, options: { media: slike } }
+          - &heroj
+            name: heroj
+            label: Vrh stranice (heroj)
+            type: object
+            fields:
+              - { name: kicker, label: Oznaka iznad naslova, type: string }
+              - { name: naslov, component: naslov-sa-akcentom }
+              - { name: uvod, label: Uvod, type: text }
+              - name: cinjenice
+                label: Brojke u heroju
+                type: object
+                list: true
+                fields:
+                  - { name: vrednost, label: 'Vrednost (npr. 220 €)', type: string, required: true }
+                  - { name: oznaka, label: 'Opis (npr. rana kotizacija)', type: string }
+          - &sekcije
+            name: sekcije
+            label: Naslovi sekcija
+            description: 'Sekcije se ne dodaju ni brišu ovde, samo se menja tekst. „|“ = novi red, *reč* = kurziv.'
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.kicker}' } }
+            fields:
+              - { name: id, label: Sekcija, type: string, readonly: true }
+              - { name: u_meniju, label: Naziv u drugom redu menija, type: string }
+              - { name: kicker, label: 'Oznaka iznad naslova (npr. 04 / Program)', type: string }
+              - { name: naslov, component: naslov-sa-akcentom }
+              - { name: uvod, label: Uvod, type: text }
+              - { name: link_tekst, label: Tekst linka, type: string }
+              - { name: link, label: 'Link (npr. #program)', type: string }
+          - { name: misija, label: 'Misija („O kongresu“; *fraza* = istaknuto)', type: text }
+          - name: u_saradnji_sa
+            label: Traka „U saradnji sa“
+            type: object
+            list: true
+            fields:
+              - { name: naziv, label: Naziv, type: string, required: true }
+              - { name: uloga, label: Uloga, type: string }
+              - { name: logo, label: Logo (kad stigne), type: image, options: { media: slike } }
+          - name: rec_dobrodoslice
+            label: Reč dobrodošlice
+            type: object
+            fields:
+              - { name: citat, label: Istaknut citat, type: text }
+              - { name: pasusi, label: Pasusi, type: text, list: true }
+              - { name: ime, label: Potpis, type: string }
+              - { name: uloga, label: Uloga i ustanova, type: string }
+              - { name: fotografija, label: Fotografija (kvadratna), type: image, options: { media: slike } }
+          - name: ishodi
+            label: Ishodi (šta učesnici ponesu)
+            type: object
+            list: true
+            fields:
+              - { name: naslov, label: Naslov, type: string, required: true }
+              - { name: tekst, label: Tekst, type: text }
+          - name: za_koga
+            label: Kome je namenjen
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{fields.grupa}' } }
+            fields:
+              - { name: grupa, label: Grupa, type: string, required: true }
+              - { name: tekst, label: Tekst, type: text }
+              - { name: link_tekst, label: Tekst linka, type: string }
+              - { name: link, label: 'Link (npr. #cene)', type: string }
+          - { name: brojke_godina, label: Godina za brojke, type: string }
+          - name: brojke
+            label: Brojke prošlog kongresa
+            type: object
+            list: true
+            fields:
+              - { name: broj, label: Broj, type: string, required: true }
+              - { name: opis, label: 'Opis (npr. učesnika)', type: string }
+          - name: prijava_na_novosti
+            label: Prijava na obaveštenja
+            type: object
+            fields:
+              - { name: naslov, component: naslov-sa-akcentom }
+              - { name: tekst, label: Tekst, type: text }
+
+      - name: stranica-program
+        label: Program
+        type: file
+        path: sadrzaj/stranice/program.json
+        format: json
+        fields:
+          - *id
+          - *meni
+          - *seo1
+          - *seo2
+          - *seo3
+          - *heroj
+          - *sekcije
+      - name: stranica-registracija
+        label: Registracija i sažeci
+        type: file
+        path: sadrzaj/stranice/registracija.json
+        format: json
+        fields:
+          - *id
+          - *meni
+          - *seo1
+          - *seo2
+          - *seo3
+          - *heroj
+          - *sekcije
+      - name: stranica-predavaci
+        label: Predavači
+        type: file
+        path: sadrzaj/stranice/predavaci.json
+        format: json
+        fields:
+          - *id
+          - *meni
+          - *seo1
+          - *seo2
+          - *seo3
+          - *heroj
+          - *sekcije
+      - name: stranica-smestaj
+        label: Smeštaj i putovanje
+        type: file
+        path: sadrzaj/stranice/smestaj.json
+        format: json
+        fields:
+          - *id
+          - *meni
+          - *seo1
+          - *seo2
+          - *seo3
+          - *heroj
+          - *sekcije
+      - name: stranica-arhiva
+        label: Arhiva
+        type: file
+        path: sadrzaj/stranice/arhiva.json
+        format: json
+        fields:
+          - *id
+          - *meni
+          - *seo1
+          - *seo2
+          - *seo3
+          - *heroj
+          - *sekcije
+      - name: stranica-sponzorstvo
+        label: Za sponzore
+        type: file
+        path: sadrzaj/stranice/sponzorstvo.json
+        format: json
+        fields:
+          - *id
+          - *meni
+          - *seo1
+          - *seo2
+          - *seo3
+          - *heroj
+          - *sekcije
+      - name: stranica-en
+        label: English
+        type: file
+        path: sadrzaj/stranice/en.json
+        format: json
+        fields:
+          - *id
+          - *meni
+          - *seo1
+          - *seo2
+          - *seo3
+          - *heroj
+          - *sekcije
+          - name: dani
+            label: Program po danima (engleski)
+            type: object
+            list: true
+            fields:
+              - { name: dan, label: Day, type: string }
+              - { name: datum, label: Date, type: string }
+              - { name: tema, label: Theme, type: string }
+              - { name: vreme, label: Hours, type: string }

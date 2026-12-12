@@ -1,0 +1,42 @@
+/* 12. SMEŠTAJ I PUTOVANJE: hoteli, mapa (SVG), rute */
+
+/* 7.6 Smeštaj, mape, putovanje */
+.hotel{padding:1.5rem;height:100%}
+.hotel .h3{margin:.25rem 0 .5rem}
+.hotel > p:not(.helper){color:var(--cds-text-secondary)}
+.hotel__dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:1.25rem 0 0;font-size:.875rem}
+.hotel__dl dt,.hotel__dl dd{margin:0;padding:.5rem 0;border-top:1px solid var(--cds-border-subtle)}
+.hotel__dl dd{font-weight:600;text-align:end}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+@media(max-width:52rem){.maps{grid-template-columns:minmax(0,1fr)}}
+.map{margin:0;background:var(--cds-layer);border:1px solid var(--cds-border-subtle);padding:1rem}
+.map svg{display:block;inline-size:100%;block-size:auto}
+.map figcaption{margin-top:.5rem}
+.m-road{stroke:var(--cds-border-strong);stroke-width:3;stroke-linecap:round}
+.m-city circle{fill:var(--cds-background);stroke:var(--cds-text-primary);stroke-width:2}
+.m-city text,.m-vb text,.m-air text,.m-hotel text,.m-stop text,.m-lbl,.m-walk text{font:500 18px var(--font-text);fill:var(--cds-text-primary)}
+.m-city .m-km{font-size:15px;fill:var(--cds-text-secondary)}
+.m-vb circle:first-child{fill:var(--brand);opacity:.18}
+.m-vb circle:nth-child(2){fill:var(--cds-link-primary)}
+.m-vb text{font:600 24px var(--font-display);fill:var(--cds-link-primary)}
+.m-air rect{fill:var(--cds-text-primary)}
+.m-air use{fill:var(--cds-background)}
+.m-air text{font-size:14px;font-weight:600;fill:var(--cds-text-secondary)}
+.m-park{fill:#3ab89a;opacity:.18}
+.m-river{fill:none;stroke:#4589ff;stroke-width:6;opacity:.55;stroke-linecap:round}
+.m-street{fill:none;stroke:var(--cds-border-subtle);stroke-width:10;stroke-linecap:round}
+.m-lbl--soft{fill:var(--cds-text-secondary);font-style:italic}
+.m-hotel circle{fill:var(--cds-background);stroke:var(--cds-link-primary);stroke-width:4}
+.m-hotel.is-main circle{fill:var(--cds-link-primary)}
+.m-hotel.is-main text{font-weight:600;fill:var(--cds-link-primary)}
+.m-stop rect{fill:var(--cds-text-secondary)}
+.m-stop text{font-size:13px;fill:var(--cds-text-secondary)}
+.m-walk line{stroke:var(--cds-link-primary);stroke-width:2;stroke-dasharray:6 6}
+.m-walk text{font-size:13px;fill:var(--cds-link-primary)}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem}
+.route{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:1.25rem;padding:1.5rem 0;border-top:1px solid var(--cds-border-subtle)}
+.route svg{fill:var(--cds-link-primary)}
+.route p{margin-top:.5rem;color:var(--cds-text-secondary)}
+@media(max-width:52rem){.routes{grid-template-columns:minmax(0,1fr)}}
+.award{padding:1.5rem;height:100%}
+.award .h3{margin:.25rem 0 .75rem}

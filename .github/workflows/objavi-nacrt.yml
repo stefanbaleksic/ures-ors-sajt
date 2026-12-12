@@ -1,0 +1,45 @@
+# Dugme „Objavi nacrt na sajt“ u CMS-u (actions u .pages.yml): izmene sa grane nacrt prelaze na main,
+# a zatim se pokreće objava (push sa GITHUB_TOKEN-om sam ne pokreće druge tokove, pa se pokreće izričito).
+name: Objavi nacrt
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Podaci iz Pages CMS-a (JSON)
+        required: false
+        type: string
+
+concurrency:
+  group: objavi-nacrt
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  objavi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Nacrt na sajt
+        run: |
+          git config user.name "Kongres CMS"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin nacrt || { echo "::error::Grana nacrt ne postoji."; exit 1; }
+          if [ -z "$(git log --oneline HEAD..origin/nacrt)" ]; then echo "::notice::U nacrtu nema novih izmena."; exit 0; fi
+          git merge --no-edit -m "Objava nacrta" origin/nacrt || {
+            echo "::error::Nacrt i sajt menjaju isto mesto različito. Rešiti na GitHub-u (Pull request iz nacrt u main)."; exit 1; }
+          git push origin HEAD:main
+          git push origin HEAD:nacrt
+
+      - name: Objava sajta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run objava.yml --ref main

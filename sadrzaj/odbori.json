@@ -1,0 +1,24 @@
+{
+  "odbori": [
+    {
+      "naziv": "Organizacioni odbor",
+      "clanovi": [
+        {
+          "ime": "Prof. dr Gorica Ristić",
+          "uloga": "Predsednik",
+          "ustanova": "Vojnomedicinska akademija, Beograd"
+        }
+      ]
+    },
+    {
+      "naziv": "Naučni odbor",
+      "clanovi": [
+        {
+          "ime": "[Ime i prezime]",
+          "uloga": "Predsednik",
+          "ustanova": "[Ustanova]"
+        }
+      ]
+    }
+  ]
+}

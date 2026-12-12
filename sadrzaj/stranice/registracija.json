@@ -1,0 +1,64 @@
+{
+  "id": "registracija",
+  "naslov_u_meniju": "Registracija i sažeci",
+  "seo_naslov": "Registracija i prijava sažetaka · UReS/ORS 2027",
+  "seo_opis": "Prijava za kongres u tri koraka, sa cenom i PDV-om pre slanja. Rana kotizacija do 1. jula 2027. Prijava sažetaka i praćenje recenzije.",
+  "og_slika": "",
+  "heroj": {
+    "kicker": "Registracija i sažeci",
+    "naslov": "Prijava u tri koraka. | Bez *iznenađenja*.",
+    "uvod": "Cena, PDV i rok vidite pre nego što pošaljete prijavu. Status prijave i sažetka pratite na ovoj stranici.",
+    "cinjenice": [
+      {
+        "oznaka": "rana kotizacija",
+        "vrednost": "220 €"
+      },
+      {
+        "oznaka": "kraj rane prijave",
+        "vrednost": "1. jul"
+      },
+      {
+        "oznaka": "rok za sažetke",
+        "vrednost": "25. avg."
+      }
+    ]
+  },
+  "sekcije": [
+    {
+      "id": "reg-forma",
+      "u_meniju": "Registracija",
+      "kicker": "Registracija",
+      "naslov": "Vaša prijava. | Korak po *korak*.",
+      "uvod": "Obračun se menja sa svakim izborom. Iznos koji vidite je iznos koji plaćate.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "reg-status",
+      "u_meniju": "Status prijave",
+      "kicker": "Status",
+      "naslov": "Gde je vaša *prijava*.",
+      "uvod": "Svaki korak vidite ovde i u e-mailu. Ne morate da zovete da biste proverili uplatu.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "sazeci",
+      "u_meniju": "Prijava sažetka",
+      "kicker": "Sažeci",
+      "naslov": "Prijava sažetka. | Do *25. avgusta*.",
+      "uvod": "Usmeno saopštenje, poster ili prikaz slučaja za sesiju „Izazovi iz prakse“. Najviše 300 reči, bez tabela i slika.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "placanje",
+      "u_meniju": "Plaćanje i PDV",
+      "kicker": "Plaćanje i PDV",
+      "naslov": "Šta ima PDV. | A šta *nema*.",
+      "uvod": "Na starom sajtu je ovo bilo najviše pitanja. Ista pravila važe u obračunu iznad i na predračunu.",
+      "link_tekst": "",
+      "link": ""
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+/* 6. POKRET
+   Traka tema i ulazak sekcija. Gradijent u naslovnoj je u js/gradient.js.
+   Sve se gasi uz prefers-reduced-motion. */
+@keyframes ticker{to{transform:translateX(-50%)}}
+@keyframes rise{from{opacity:0;transform:translateY(1.25rem)}to{opacity:1;transform:none}}
+
+.ticker__track{animation:ticker 52s linear infinite}
+.ticker:hover .ticker__track{animation-play-state:paused}
+
+.hero .rise{animation:rise .7s var(--ease-in) both;animation-delay:calc(var(--i,0) * 90ms)}
+.rv [data-rv]{opacity:0;transform:translateY(1.25rem);transition:opacity .6s var(--ease-in),transform .6s var(--ease-in);transition-delay:calc(var(--i,0) * 70ms)}
+.rv [data-rv].in{opacity:1;transform:none}
+
+/* naslovi sekcija ulaze u tri takta: oznaka, naslov koji izranja iz maske, pa uvod sa strane */
+.rv .sec-head[data-rv]{opacity:1;transform:none}
+.rv .sec-head[data-rv] .kicker{opacity:0;transform:translateX(-.75rem);transition:opacity .5s var(--ease-in),transform .5s var(--ease-in)}
+.rv .sec-head[data-rv] :is(.h2,h2){clip-path:inset(0 0 100% 0);transform:translateY(2.25rem);transition:clip-path .9s cubic-bezier(.16,1,.3,1) .08s,transform .9s cubic-bezier(.16,1,.3,1) .08s}
+.rv .sec-head[data-rv] .sec-head__aside{opacity:0;transform:translateY(1rem);transition:opacity .6s var(--ease-in) .3s,transform .6s var(--ease-in) .3s}
+.rv .sec-head[data-rv].in .kicker,.rv .sec-head[data-rv].in .sec-head__aside{opacity:1;transform:none}
+.rv .sec-head[data-rv].in :is(.h2,h2){clip-path:inset(-.2em -.1em -.3em -.1em);transform:none}
+
+.cds--tile--clickable{transition:background-color .11s var(--ease),box-shadow .16s var(--ease),transform .16s var(--ease)}
+.cds--tile--clickable:hover{transform:translateY(-2px);box-shadow:0 .5rem 1.25rem rgba(10,15,51,.14)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero__art{display:none}
+  .ticker{overflow-x:auto}
+  .ticker__track,.hero .rise{animation:none}
+  .rv [data-rv]{opacity:1;transform:none;transition:none}
+  .rv .sec-head[data-rv] :is(.kicker,.h2,h2,.sec-head__aside){opacity:1;transform:none;clip-path:none;transition:none}
+  .cds--tile--clickable:hover{transform:none}
+}

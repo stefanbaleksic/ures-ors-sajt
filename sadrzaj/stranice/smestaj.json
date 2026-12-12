@@ -1,0 +1,55 @@
+{
+  "id": "smestaj",
+  "naslov_u_meniju": "Smeštaj i putovanje",
+  "seo_naslov": "Smeštaj i putovanje u Vrnjačku Banju · UReS/ORS 2027",
+  "seo_opis": "Hoteli Zepter, Fontana i Tonanti, mapa kongresnih lokacija i kako stići u Vrnjačku Banju automobilom, autobusom, vozom ili avionom.",
+  "og_slika": "",
+  "heroj": {
+    "kicker": "Smeštaj i putovanje",
+    "naslov": "Vrnjačka Banja. | Kako stići i gde *spavati*.",
+    "uvod": "Sve sale su u hotelu Zepter. Hoteli Fontana i Tonanti su na nekoliko minuta hoda.",
+    "cinjenice": [
+      {
+        "oznaka": "hotela, 4*",
+        "vrednost": "3"
+      },
+      {
+        "oznaka": "od Beograda",
+        "vrednost": "200 km"
+      },
+      {
+        "oznaka": "mesta u salama",
+        "vrednost": "1.400"
+      }
+    ]
+  },
+  "sekcije": [
+    {
+      "id": "hoteli",
+      "u_meniju": "Hoteli",
+      "kicker": "Hoteli",
+      "naslov": "Tri hotela. | Jedna kongresna *cena*.",
+      "uvod": "Blok soba važi do 1. septembra 2027. Sobe se dodeljuju po redosledu uplate.",
+      "link_tekst": "Kongresni paket sa smeštajem",
+      "link": "#reg-forma"
+    },
+    {
+      "id": "mapa",
+      "u_meniju": "Mapa",
+      "kicker": "Mapa",
+      "naslov": "U srcu *Srbije*.",
+      "uvod": "Udaljenosti su drumom, do centra Vrnjačke Banje.",
+      "link_tekst": "Otvori u OpenStreetMap",
+      "link": "https://www.openstreetmap.org/?mlat=43.6213&mlon=20.8944#map=15/43.6213/20.8944"
+    },
+    {
+      "id": "kako-stici",
+      "u_meniju": "Kako stići",
+      "kicker": "Kako stići",
+      "naslov": "Kolima, autobusom, | vozom ili *avionom*.",
+      "uvod": "",
+      "link_tekst": "",
+      "link": ""
+    }
+  ]
+}

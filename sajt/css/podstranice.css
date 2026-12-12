@@ -1,0 +1,34 @@
+/* 8. PODSTRANICE: zaglavlje i hero
+   Zajedničko za Program, Registraciju, Predavače, Smeštaj, Arhivu, Sponzorstvo i English.
+   Hero podstranice koristi isti noćni kobalt i WebGL platno kao naslovna (js/gradient.js ga seli). */
+
+/* 7.2 Zaglavlje podstranice */
+.page-title{font-size:clamp(2.5rem,5vw,4rem)}
+.pg-head .kicker{margin-bottom:1rem}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.5rem;list-style:none;margin:0 0 2rem;padding:0}
+.flow li{display:flex;gap:1rem;padding-top:1.25rem;border-top:1px solid var(--cds-border-strong)}
+.flow__n{font:500 2.5rem/1 var(--font-display);color:var(--figure)}
+.flow p{margin-top:.375rem;color:var(--cds-text-secondary)}
+@media(max-width:52rem){.flow{grid-template-columns:minmax(0,1fr);gap:1.25rem}}
+.dl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:0 2rem}
+.dl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem 1rem;align-items:center;padding:.875rem 0;border-top:1px solid var(--cds-border-subtle)}
+.dl__n{font-weight:600}
+.dl__d{grid-column:1;color:var(--cds-text-secondary);font-size:.875rem}
+.dl .cds--tag{grid-column:2;grid-row:1 / span 2;margin:0}
+
+/* 7.9 Hero na podstranicama: isti noćni kobalt i gradijent kao naslovna (jedno WebGL platno se seli) */
+.hero--sub{padding-block:calc(var(--hdr-space) + clamp(2.5rem,5vw,4.5rem)) clamp(2.5rem,5vw,4rem)}
+.hero--sub > .wrap{position:relative}
+.hero--sub .pg-head__top{margin-bottom:0}
+.hero--sub .display{max-width:18ch}
+.hero--sub .lead{color:rgba(255,255,255,.84)}
+.hero--sub .kicker{color:#c3ccff}
+#v-prog .hero--sub{padding-bottom:0}
+#v-prog .hero--sub .pg-head__top{margin-bottom:2.5rem}
+#v-prog .hero--sub .cds--tabs{position:relative}
+.hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(2rem,4vw,3rem) 0 0;max-width:52rem;border-top:1px solid var(--cds-border-subtle)}
+.hero-facts > div{display:flex;flex-direction:column-reverse;gap:.375rem;padding:1.25rem 1.5rem 0 0}
+.hero-facts > div + div{padding-inline-start:1.5rem;border-inline-start:1px solid var(--cds-border-subtle)}
+.hero-facts dd{margin:0;font:500 clamp(2rem,3.6vw,3rem)/1 var(--font-display);letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-facts dt{font-size:.875rem;color:rgba(255,255,255,.78)}
+@media(max-width:42rem){.hero-facts{grid-template-columns:minmax(0,1fr)}.hero-facts > div,.hero-facts > div + div{padding:1rem 0;border-inline-start:0;border-bottom:1px solid var(--cds-border-subtle);flex-direction:row-reverse;justify-content:space-between;align-items:baseline}.hero-facts dd{font-size:1.75rem}}

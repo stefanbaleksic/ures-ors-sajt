@@ -1,0 +1,75 @@
+{
+  "kongresi": [
+    {
+      "godina": "2026",
+      "mesto": "Vrnjačka Banja, hotel Zepter",
+      "teme": "Reumatoidni artritis, spondiloartritisi, miopatije i vaskulitisi",
+      "sajt": "https://kongres2026.ures.org.rs/",
+      "program_pdf": "",
+      "zbornik_pdf": ""
+    },
+    {
+      "godina": "2025",
+      "mesto": "[Mesto]",
+      "teme": "[Teme kongresa]",
+      "sajt": "",
+      "program_pdf": "",
+      "zbornik_pdf": ""
+    },
+    {
+      "godina": "2024",
+      "mesto": "[Mesto]",
+      "teme": "[Teme kongresa]",
+      "sajt": "",
+      "program_pdf": "",
+      "zbornik_pdf": ""
+    },
+    {
+      "godina": "2023",
+      "mesto": "[Mesto]",
+      "teme": "[Teme kongresa]",
+      "sajt": "",
+      "program_pdf": "",
+      "zbornik_pdf": ""
+    }
+  ],
+  "nagrade_godina": "2026",
+  "nagrade": [
+    {
+      "naziv": "Najbolja usmena prezentacija",
+      "napomena": "",
+      "dobitnik": "",
+      "ustanova": ""
+    },
+    {
+      "naziv": "Najbolji poster",
+      "napomena": "",
+      "dobitnik": "",
+      "ustanova": ""
+    },
+    {
+      "naziv": "Najbolji prikaz slučaja",
+      "napomena": "„Izazovi iz prakse“",
+      "dobitnik": "",
+      "ustanova": ""
+    },
+    {
+      "naziv": "Doprinos između dva kongresa",
+      "napomena": "do 40 godina",
+      "dobitnik": "",
+      "ustanova": ""
+    },
+    {
+      "naziv": "Doprinos između dva kongresa",
+      "napomena": "preko 40 godina",
+      "dobitnik": "",
+      "ustanova": ""
+    },
+    {
+      "naziv": "Plaketa za životno delo",
+      "napomena": "",
+      "dobitnik": "",
+      "ustanova": ""
+    }
+  ]
+}

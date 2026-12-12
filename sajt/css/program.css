@@ -1,0 +1,33 @@
+/* 5. STRANICA PROGRAMA
+   Carbon: tabs, selectable tags, search, checkbox, tags, buttons. */
+.pg-head{padding-block:calc(var(--hdr-space) + clamp(2.5rem,5vw,4rem)) 0}
+.pg-head__top{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.pg-body{display:grid;grid-template-columns:16rem minmax(0,1fr);gap:2rem 3.5rem;padding-block:2rem 5rem}
+.filters{align-self:start;position:sticky;top:calc(var(--hdr-space) + 1.5rem)}
+.filters__group{margin-bottom:1.5rem}
+.filters__label{font-size:.875rem;font-weight:600;margin-bottom:.5rem}
+.filters__tags{display:flex;flex-wrap:wrap;gap:.25rem}
+.filters__tags .cds--tag{margin:0}
+.session{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;gap:.75rem 1.5rem;padding:1.5rem 0;border-top:1px solid var(--cds-border-subtle)}
+.session__time{font:500 2.125rem/1 var(--font-display);color:var(--figure);font-variant-numeric:tabular-nums}
+.session__time span{display:block;margin-top:.375rem;font:400 .875rem/1.2 var(--font-text);color:var(--cds-text-helper)}
+.session__meta{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;font-size:.875rem;color:var(--cds-text-helper)}
+.session__meta .cds--tag{margin-inline-start:0}
+.session .h3{margin-top:.375rem}
+.session .add{align-self:start}
+.session__desc{margin-top:.375rem;color:var(--cds-text-secondary)}
+.talks{display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:.75rem;margin:1rem 0 0}
+.talks dt{color:var(--cds-text-helper);font-size:.875rem;padding-top:.125rem}
+.talks dd{margin:0}
+.talks dd b{font-weight:600}
+.talks dd span{display:block;color:var(--cds-text-secondary)}
+.session--break{background:var(--band-soft);padding:1rem 0}
+.session--break .session__time{font-size:1.5rem;color:var(--cds-text-helper);padding-inline-start:.75rem}
+.session--break .h3{margin:0;font-size:1.125rem;color:var(--cds-text-secondary)}
+.day-theme{padding:0 0 .75rem;color:var(--cds-text-secondary)}
+.day-theme .kicker{display:block;margin:0 0 .25rem}
+.day-theme:not(:first-child){padding-top:2.5rem}
+.empty{padding:2.5rem 0;border-top:1px solid var(--cds-border-subtle)}
+.empty .cds--btn{margin-top:1rem}
+@media(max-width:66rem){.pg-body{grid-template-columns:minmax(0,1fr)}.filters{position:static}.filters__tags{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.25rem}.filters__tags .cds--tag{flex:none}}
+@media(max-width:42rem){.session{grid-template-columns:4.25rem minmax(0,1fr)}.session__time{font-size:1.5rem}.session .cds--btn{grid-column:2;justify-self:start}.talks{grid-template-columns:minmax(0,1fr);gap:.125rem}.talks dd{margin-bottom:.75rem}}

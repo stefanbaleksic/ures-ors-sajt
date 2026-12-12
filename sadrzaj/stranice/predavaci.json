@@ -1,0 +1,64 @@
+{
+  "id": "predavaci",
+  "naslov_u_meniju": "Predavači",
+  "seo_naslov": "Predavači, moderatori i odbori · UReS/ORS 2027",
+  "seo_opis": "Plenarni predavači, moderatori sesija, naučni i organizacioni odbor kongresa i uputstva za predavače.",
+  "og_slika": "",
+  "heroj": {
+    "kicker": "Predavači",
+    "naslov": "Ko govori. | I ko *vodi* sesije.",
+    "uvod": "Plenarni predavači, moderatori i odbori kongresa. Imena koja još nisu potvrđena objavljujemo uz konačni program.",
+    "cinjenice": [
+      {
+        "oznaka": "plenarnih predavanja",
+        "vrednost": "9"
+      },
+      {
+        "oznaka": "dana programa",
+        "vrednost": "4"
+      },
+      {
+        "oznaka": "gost iz inostranstva",
+        "vrednost": "1"
+      }
+    ]
+  },
+  "sekcije": [
+    {
+      "id": "pred-plenarni",
+      "u_meniju": "Plenarna predavanja",
+      "kicker": "Plenarna predavanja",
+      "naslov": "Devet predavanja. | Po danima i *salama*.",
+      "uvod": "Otvorite karticu za sažetak i biografiju. Svako predavanje možete da dodate u svoj raspored.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "pred-moderatori",
+      "u_meniju": "Moderatori",
+      "kicker": "Moderatori",
+      "naslov": "Moderatori *sesija*.",
+      "uvod": "Moderator vodi vreme i diskusiju. Pitanja iz sale idu preko njega.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "pred-odbori",
+      "u_meniju": "Odbori",
+      "kicker": "Odbori",
+      "naslov": "Organizacioni i naučni *odbor*.",
+      "uvod": "",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "pred-uputstva",
+      "u_meniju": "Za predavače",
+      "kicker": "Za predavače",
+      "naslov": "Uputstvo za *predavače*.",
+      "uvod": "Isto važi za plenarna predavanja i usmena saopštenja.",
+      "link_tekst": "",
+      "link": ""
+    }
+  ]
+}

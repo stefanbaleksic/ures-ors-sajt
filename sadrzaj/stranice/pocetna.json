@@ -1,0 +1,214 @@
+{
+  "id": "pocetna",
+  "naslov_u_meniju": "Kongres",
+  "seo_naslov": "UReS/ORS 2027: kongres reumatologa i obolelih, Vrnjačka Banja",
+  "seo_opis": "Kongres reumatologa i obolelih od reumatskih bolesti Srbije, 13–16. oktobar 2027, hotel Zepter, Vrnjačka Banja. Program, kotizacija, sažeci i smeštaj.",
+  "og_slika": "",
+  "heroj": {
+    "kicker": "",
+    "naslov": "Kongres reumatologa i obolelih od reumatskih bolesti *Srbije*",
+    "uvod": ""
+  },
+  "sekcije": [
+    {
+      "id": "ishodi",
+      "u_meniju": "Ishodi",
+      "kicker": "02 / Ishodi",
+      "naslov": "Četiri dana. | Šest stvari za *praksu*.",
+      "uvod": "Šta očekujemo da učesnici ponesu kući i primene već sledeće nedelje u ambulanti.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "za-koga",
+      "u_meniju": "Za učesnike",
+      "kicker": "03 / Za učesnike",
+      "naslov": "Lekari i pacijenti. | Jedan *kongres*.",
+      "uvod": "Program je pravljen za šest grupa učesnika. Pronađite svoju i idite pravo na ono što vam treba.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "program-dani",
+      "u_meniju": "Program",
+      "kicker": "04 / Program",
+      "naslov": "Četiri dana. | Pet tematskih *celina*.",
+      "uvod": "Izaberite dan da vidite satnicu. Ceo program ima filtere, pretragu i vaš lični raspored.",
+      "link_tekst": "Ceo program",
+      "link": "#program"
+    },
+    {
+      "id": "plenarni",
+      "u_meniju": "Predavači",
+      "kicker": "05 / Predavači",
+      "naslov": "Plenarni predavači. | Glasovi *struke*.",
+      "uvod": "Devet plenarnih predavanja. Otvorite karticu za sažetak i biografiju.",
+      "link_tekst": "Svi predavači i odbori",
+      "link": "#predavaci"
+    },
+    {
+      "id": "brojke",
+      "u_meniju": "Brojke",
+      "kicker": "06 / Brojke",
+      "naslov": "Kongres 2026. | U *brojkama*.",
+      "uvod": "Prošle godine u Vrnjačkoj Banji.",
+      "link_tekst": "Arhiva kongresa",
+      "link": "#arhiva"
+    },
+    {
+      "id": "cene",
+      "u_meniju": "Kotizacija",
+      "kicker": "07 / Kotizacija",
+      "naslov": "Kotizacija. | Niža do *1. jula*.",
+      "uvod": "Rana prijava važi do 1. jula 2027. Posle toga kotizacija je viša za 20 do 30 €.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "sponzori",
+      "u_meniju": "Partneri",
+      "kicker": "09 / Partneri",
+      "naslov": "Pokrovitelji i sponzori. | Uz njihovu *podršku*.",
+      "uvod": "Kongres je moguć zahvaljujući institucijama i kompanijama koje podržavaju edukaciju u reumatologiji.",
+      "link_tekst": "Postanite sponzor",
+      "link": "#sponzorstvo"
+    },
+    {
+      "id": "novosti-lista",
+      "u_meniju": "Novosti",
+      "kicker": "10 / Novosti",
+      "naslov": "Novosti. | Iz organizacionog *odbora*.",
+      "uvod": "",
+      "link_tekst": "Prijava na obaveštenja",
+      "link": "#novosti"
+    }
+  ],
+  "misija": "Kongres okuplja reumatologe, lekare drugih specijalnosti i pacijente da zajedno vidimo *šta je novo u lečenju*, šta od toga *važi u praksi* i šta je *važno onima koji sa bolešću žive*.",
+  "u_saradnji_sa": [
+    {
+      "naziv": "UReS",
+      "uloga": "Organizator"
+    },
+    {
+      "naziv": "ORS",
+      "uloga": "Suorganizator"
+    },
+    {
+      "naziv": "Ministarstvo zdravlja",
+      "uloga": "Pokrovitelj"
+    },
+    {
+      "naziv": "Srpsko lekarsko društvo",
+      "uloga": "Pokrovitelj"
+    },
+    {
+      "naziv": "Zdravstveni savet Srbije",
+      "uloga": "Akreditacija"
+    },
+    {
+      "naziv": "Altheon Pharma",
+      "uloga": "Generalni sponzor"
+    }
+  ],
+  "rec_dobrodoslice": {
+    "citat": "Kongres je mesto gde se nauka iz sale za predavanja susreće sa pitanjima koja nam pacijenti postavljaju svakog dana.",
+    "pasusi": [
+      "Drage koleginice i kolege, dragi prijatelji, i ove jeseni okupljamo se u Vrnjačkoj Banji da zajedno pogledamo šta je novo u lečenju reumatskih bolesti i šta od toga već sutra možemo da primenimo u ambulanti.",
+      "Posebno nam je drago što su uz nas i članovi Udruženja obolelih od reumatskih bolesti Srbije, jer najbolje odluke donosimo zajedno. Četiri dana, pet tematskih celina i večeri u kojima se razgovor nastavlja i posle poslednjeg slajda."
+    ],
+    "ime": "Prof. dr Gorica Ristić",
+    "uloga": "Predsednik organizacionog odbora, Vojnomedicinska akademija, Beograd",
+    "fotografija": ""
+  },
+  "ishodi": [
+    {
+      "naslov": "Ciljeve terapije reumatoidnog artritisa",
+      "tekst": "Gde je danas granica između remisije i izlečenja i kako je postaviti sa pacijentom."
+    },
+    {
+      "naslov": "Strategiju za spondiloartritise",
+      "tekst": "Inflamacija, bol ili radiografska progresija: šta je glavna meta i kako je pratiti."
+    },
+    {
+      "naslov": "Novu klasifikaciju miozitisa",
+      "tekst": "Imunoserološka obrada i kada je biopsija neophodna za dijagnozu i terapiju."
+    },
+    {
+      "naslov": "Plan vakcinacije uz imunosupresiju",
+      "tekst": "Prevencija infekcija kod inflamatornih reumatskih bolesti, korak po korak."
+    },
+    {
+      "naslov": "Rešenja za teške slučajeve",
+      "tekst": "Prikazi iz sesije „Izazovi iz prakse“, sa diskusijom i nagradom za najbolji slučaj."
+    },
+    {
+      "naslov": "Do 13 bodova KME",
+      "tekst": "Akreditacija Zdravstvenog saveta Srbije, sertifikat na e-mail posle evaluacije."
+    }
+  ],
+  "za_koga": [
+    {
+      "grupa": "Reumatolozi",
+      "tekst": "Plenarna predavanja o novim smernicama, diskusija sa kolegama i nagrade za naučni doprinos između dva kongresa.",
+      "link_tekst": "Program",
+      "link": "#program"
+    },
+    {
+      "grupa": "Specijalizanti i mladi lekari",
+      "tekst": "Prilika da prvi put izložite rad usmeno ili na posteru. Posebna nagrada za istraživače do 40 godina.",
+      "link_tekst": "Prijava sažetka",
+      "link": "#sazeci"
+    },
+    {
+      "grupa": "Lekari interne i opšte prakse",
+      "tekst": "Kako na vreme prepoznati inflamatornu reumatsku bolest i kada pacijenta uputiti reumatologu.",
+      "link_tekst": "Kotizacija",
+      "link": "#cene"
+    },
+    {
+      "grupa": "Medicinske sestre i fizioterapeuti",
+      "tekst": "Praktične sesije o terapiji, vakcinaciji i fizičkoj aktivnosti. Akreditacija za medicinske sestre, do 8 bodova.",
+      "link_tekst": "Kotizacija",
+      "link": "#cene"
+    },
+    {
+      "grupa": "Pacijenti i članovi ORS-a",
+      "tekst": "Dvodnevni program za pacijente, radionica o fizičkoj aktivnosti i zajednička sesija sa lekarima. Paket uključuje prevoz.",
+      "link_tekst": "ORS paket",
+      "link": "#ukljuceno"
+    },
+    {
+      "grupa": "Farmaceutske kompanije",
+      "tekst": "Izložbeni prostor, satelitski simpozijumi i oglasi u Zborniku radova kroz zlatni, srebrni ili bronzani paket.",
+      "link_tekst": "Za sponzore",
+      "link": "#sponzorstvo"
+    }
+  ],
+  "brojke_godina": "2026",
+  "brojke": [
+    {
+      "broj": "412",
+      "opis": "učesnika"
+    },
+    {
+      "broj": "4",
+      "opis": "dana programa"
+    },
+    {
+      "broj": "9",
+      "opis": "plenarnih predavanja"
+    },
+    {
+      "broj": "12",
+      "opis": "usmenih saopštenja"
+    },
+    {
+      "broj": "46",
+      "opis": "poster prezentacija"
+    }
+  ],
+  "prijava_na_novosti": {
+    "naslov": "Javićemo vam kad otvorimo *prijave*.",
+    "tekst": "Jedan e-mail kad se otvore registracija i prijava sažetaka, i podsetnik pred svaki rok. Ništa više."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "rokovi": [
+    {
+      "naziv": "Datum objavljen",
+      "od": "2026-12-07",
+      "do": "",
+      "prikaz": "decembar 2026",
+      "na_pocetnoj": true
+    },
+    {
+      "naziv": "Otvaranje prijava",
+      "od": "2027-03-01",
+      "do": "",
+      "na_pocetnoj": true
+    },
+    {
+      "naziv": "Rana registracija",
+      "od": "2027-03-01",
+      "do": "2027-07-01",
+      "na_pocetnoj": true
+    },
+    {
+      "naziv": "Prijava sažetaka",
+      "od": "2027-03-01",
+      "do": "2027-08-25",
+      "na_pocetnoj": true
+    },
+    {
+      "naziv": "Blok soba u hotelima",
+      "od": "2027-03-01",
+      "do": "2027-09-01",
+      "na_pocetnoj": false
+    },
+    {
+      "naziv": "Odluka o sažecima",
+      "od": "",
+      "do": "2027-09-15",
+      "na_pocetnoj": false
+    },
+    {
+      "naziv": "Redovna registracija",
+      "od": "2027-07-02",
+      "do": "2027-10-01",
+      "na_pocetnoj": true
+    },
+    {
+      "naziv": "Kongres",
+      "od": "2027-10-13",
+      "do": "2027-10-16",
+      "na_pocetnoj": true
+    }
+  ]
+}

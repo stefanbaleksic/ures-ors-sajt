@@ -1,0 +1,29 @@
+/* 7. MENI SEKCIJA (drugi red zaglavlja)
+   Sekcije trenutne stranice, pravi ih js/shell.js iz [data-nav]; aktivna se ističe pri skrolu.
+   Prikačen ispod plutajućeg zaglavlja (css/shell.css), iste širine. */
+
+/* 7.1 Drugi red menija: sekcije trenutne stranice, prikačen ispod plutajućeg zaglavlja */
+.secnav{position:fixed;z-index:8001;top:calc(var(--hdr-gap) + var(--header-h) - 1px);inset-inline:max(var(--hdr-gap),calc((100% - var(--wrap)) / 2));
+  display:flex;align-items:stretch;block-size:var(--secnav-h);background:var(--cds-layer-01,#f4f4f4);border:1px solid var(--cds-border-subtle);
+  box-shadow:0 .75rem 1.5rem -.75rem rgba(10,15,51,.28);transition:box-shadow .2s var(--ease)}
+.cds--white .secnav{background:#f6f7fb}
+.secnav.is-scrolled{box-shadow:0 1rem 2rem -.75rem rgba(10,15,51,.36)}
+.secnav__label{flex:none;display:flex;align-items:center;padding-inline:1rem;font-size:.75rem;font-weight:600;color:var(--cds-text-secondary);border-inline-end:1px solid var(--cds-border-subtle)}
+.secnav__list{display:flex;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;flex:1}
+.secnav__list::-webkit-scrollbar{display:none}
+.secnav__list li{flex:none;display:flex}
+.secnav__a{position:relative;display:flex;align-items:center;min-block-size:44px;padding-inline:.875rem;font-size:.875rem;font-weight:500;color:var(--cds-text-secondary);text-decoration:none;white-space:nowrap}
+.secnav__a:hover{color:var(--cds-text-primary);background:var(--cds-layer-hover)}
+.secnav__a:focus-visible{outline:2px solid var(--cds-focus);outline-offset:-2px}
+.secnav__a::after{content:"";position:absolute;inset-inline:.875rem;bottom:0;height:3px;background:var(--cds-border-interactive);transform:scaleX(0);transform-origin:left;transition:transform .18s var(--ease)}
+.secnav__a.is-active{color:var(--cds-link-primary);font-weight:600}
+.secnav__a.is-active::after{transform:scaleX(1)}
+@media(max-width:42rem){.secnav__label{display:none}}
+.cds--header .cds--header__menu-item{white-space:nowrap}
+a.shell-lang{color:var(--cds-text-primary);text-decoration:none;font-weight:500}
+a.shell-lang:hover{background:var(--cds-layer-hover);color:var(--cds-link-primary)}
+a.shell-lang:focus-visible{outline:2px solid var(--cds-focus);outline-offset:-2px}
+@media(max-width:66rem){a.shell-lang{display:none}}
+
+/* 7.10 Traka napretka čitanja u meniju sekcija */
+.secnav__bar{position:absolute;inset-inline-start:0;bottom:-1px;block-size:2px;inline-size:100%;background:var(--cds-border-interactive);transform-origin:left;transform:scaleX(var(--p,0));pointer-events:none}

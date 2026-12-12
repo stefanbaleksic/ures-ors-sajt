@@ -1,0 +1,64 @@
+{
+  "id": "sponzorstvo",
+  "naslov_u_meniju": "Za sponzore",
+  "seo_naslov": "Sponzorstvo i izložba · UReS/ORS 2027",
+  "seo_opis": "Sponzorski paketi, plan izložbenog prostora sa slobodnim štandovima i pojedinačne stavke za kompanije na kongresu reumatologa Srbije.",
+  "og_slika": "",
+  "heroj": {
+    "kicker": "Za sponzore",
+    "naslov": "Četiri dana sa | reumatolozima *Srbije*.",
+    "uvod": "Paketi, izložbeni prostor i pojedinačne stavke. Ponudu i ugovor vodi Mondorama.",
+    "cinjenice": [
+      {
+        "oznaka": "učesnika 2026.",
+        "vrednost": "412"
+      },
+      {
+        "oznaka": "dana izložbe",
+        "vrednost": "4"
+      },
+      {
+        "oznaka": "štandova u holu",
+        "vrednost": "14"
+      }
+    ]
+  },
+  "sekcije": [
+    {
+      "id": "sp-publika",
+      "u_meniju": "Publika",
+      "kicker": "Publika",
+      "naslov": "Ko dolazi na *kongres*.",
+      "uvod": "Učesnici kongresa 2026. po profilu. Svi su na licu mesta sva četiri dana.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "sp-paketi",
+      "u_meniju": "Paketi",
+      "kicker": "Paketi",
+      "naslov": "Zlatni, srebrni, | *bronzani*.",
+      "uvod": "Zlatni sponzor prvi bira poziciju štanda, zatim srebrni, pa bronzani.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "sp-izlozba",
+      "u_meniju": "Izložbeni prostor",
+      "kicker": "Izložbeni prostor",
+      "naslov": "Hol hotela *Zepter*.",
+      "uvod": "Svi učesnici prolaze kroz hol na kafe pauzama i poster sesijama. Izaberite štand na planu.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "sp-stavke",
+      "u_meniju": "Pojedinačne stavke",
+      "kicker": "Pojedinačne stavke",
+      "naslov": "Bez *paketa*.",
+      "uvod": "",
+      "link_tekst": "",
+      "link": ""
+    }
+  ]
+}

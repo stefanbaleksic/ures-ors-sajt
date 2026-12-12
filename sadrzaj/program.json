@@ -1,0 +1,398 @@
+{
+  "vrste": [
+    {
+      "id": "plen",
+      "naziv": "Plenarna predavanja",
+      "boja": "blue"
+    },
+    {
+      "id": "usm",
+      "naziv": "Usmena saopštenja",
+      "boja": "teal"
+    },
+    {
+      "id": "pos",
+      "naziv": "Poster prezentacije",
+      "boja": "purple"
+    },
+    {
+      "id": "ors",
+      "naziv": "Program ORS-a",
+      "boja": "magenta"
+    },
+    {
+      "id": "zaj",
+      "naziv": "Zajednička sesija",
+      "boja": "cyan"
+    },
+    {
+      "id": "op",
+      "naziv": "Opšte",
+      "boja": "gray"
+    }
+  ],
+  "teme": [
+    "Reumatoidni artritis",
+    "Spondiloartritisi",
+    "Psorijazni artritis",
+    "Inflamatorne miopatije",
+    "Vaskulitisi",
+    "Sistemski lupus",
+    "Sistemska skleroza",
+    "Giht",
+    "Osteoporoza",
+    "Vakcinacija",
+    "Biološka terapija",
+    "Fizička aktivnost",
+    "Izazovi iz prakse"
+  ],
+  "dani": [
+    {
+      "datum": "2027-10-13",
+      "tema": "Otvaranje i reumatoidni artritis",
+      "sesije": [
+        {
+          "id": "s1",
+          "od": "15:00",
+          "do": "15:30",
+          "vrsta": "op",
+          "sala": "Velika sala",
+          "naslov": "Otvaranje kongresa",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": []
+        },
+        {
+          "id": "s2",
+          "od": "15:30",
+          "do": "17:00",
+          "vrsta": "plen",
+          "sala": "Velika sala",
+          "naslov": "Reumatoidni artritis danas",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": [
+            {
+              "oznaka": "PL 01",
+              "naslov": "Da li možemo da izlečimo reumatoidni artritis?",
+              "predavac": "Prof. dr Gorica Ristić",
+              "ustanova": "VMA, Beograd",
+              "iz_inostranstva": false,
+              "jezik": "sr",
+              "sazetak": "",
+              "biografija": ""
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "od": "17:00",
+          "do": "17:30",
+          "vrsta": "br",
+          "sala": "",
+          "naslov": "Pauza za kafu",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": []
+        },
+        {
+          "id": "s4",
+          "od": "19:15",
+          "do": "20:15",
+          "vrsta": "pos",
+          "sala": "Hol",
+          "naslov": "Poster prezentacije I",
+          "kratak_naziv": "",
+          "napomena": "3 minuta izlaganja i 2 minuta diskusije po posteru.",
+          "moderatori": [],
+          "predavanja": []
+        }
+      ]
+    },
+    {
+      "datum": "2027-10-14",
+      "tema": "Spondiloartritisi",
+      "sesije": [
+        {
+          "id": "s5",
+          "od": "09:00",
+          "do": "10:30",
+          "vrsta": "usm",
+          "sala": "Sala 2",
+          "naslov": "Usmena saopštenja I, US 01 do US 06",
+          "kratak_naziv": "",
+          "napomena": "10 minuta izlaganja i 5 minuta diskusije po radu.",
+          "moderatori": [],
+          "predavanja": []
+        },
+        {
+          "id": "s6",
+          "od": "11:00",
+          "do": "13:00",
+          "vrsta": "plen",
+          "sala": "Velika sala",
+          "naslov": "Spondiloartritisi: šta je cilj terapije",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": [
+            {
+              "oznaka": "PL 02",
+              "naslov": "Inflamacija, glavna terapijska meta",
+              "predavac": "Prof. dr Marijana Šefik Bukilica",
+              "ustanova": "Institut za reumatologiju, Beograd",
+              "iz_inostranstva": false,
+              "jezik": "sr",
+              "sazetak": "",
+              "biografija": ""
+            },
+            {
+              "oznaka": "PL 03",
+              "naslov": "Kontrola bola, glavni cilj terapije",
+              "predavac": "Prof. dr Aleksandra Lučić Tomić",
+              "ustanova": "UKC Kragujevac",
+              "iz_inostranstva": false,
+              "jezik": "sr",
+              "sazetak": "",
+              "biografija": ""
+            },
+            {
+              "oznaka": "PL 04",
+              "naslov": "Usporavanje radiografske progresije",
+              "predavac": "",
+              "ustanova": "",
+              "iz_inostranstva": false,
+              "jezik": "sr",
+              "sazetak": "",
+              "biografija": ""
+            },
+            {
+              "oznaka": "PL 05",
+              "naslov": "What are the main outcomes in patients with axSpA?",
+              "predavac": "",
+              "ustanova": "",
+              "iz_inostranstva": true,
+              "jezik": "en",
+              "sazetak": "",
+              "biografija": ""
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "od": "13:00",
+          "do": "14:30",
+          "vrsta": "br",
+          "sala": "",
+          "naslov": "Radni ručak i izložba",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": []
+        },
+        {
+          "id": "s8",
+          "od": "16:40",
+          "do": "17:10",
+          "vrsta": "usm",
+          "sala": "Sala 2",
+          "naslov": "Usmena saopštenja II, US 07 i US 08",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": []
+        },
+        {
+          "id": "s9",
+          "od": "17:40",
+          "do": "18:55",
+          "vrsta": "pos",
+          "sala": "Hol",
+          "naslov": "Poster prezentacije II",
+          "kratak_naziv": "",
+          "napomena": "Svi posteri su objavljeni u Zborniku radova.",
+          "moderatori": [],
+          "predavanja": []
+        }
+      ]
+    },
+    {
+      "datum": "2027-10-15",
+      "tema": "Miopatije i vaskulitisi",
+      "sesije": [
+        {
+          "id": "s10",
+          "od": "09:00",
+          "do": "11:00",
+          "vrsta": "plen",
+          "sala": "Velika sala",
+          "naslov": "Inflamatorne miopatije",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": [
+            {
+              "oznaka": "PL 06",
+              "naslov": "Nova klasifikacija inflamatornih miozitisa i imunoserološka obrada",
+              "predavac": "",
+              "ustanova": "",
+              "iz_inostranstva": false,
+              "jezik": "sr",
+              "sazetak": "",
+              "biografija": ""
+            },
+            {
+              "oznaka": "PL 07",
+              "naslov": "Značaj biopsije za dijagnozu i terapiju miozitisa",
+              "predavac": "",
+              "ustanova": "",
+              "iz_inostranstva": false,
+              "jezik": "sr",
+              "sazetak": "",
+              "biografija": ""
+            }
+          ]
+        },
+        {
+          "id": "s11",
+          "od": "10:00",
+          "do": "12:00",
+          "vrsta": "ors",
+          "sala": "Sala 3",
+          "naslov": "ORS: registracija i otvaranje programa za pacijente",
+          "kratak_naziv": "Program ORS-a",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": []
+        },
+        {
+          "id": "s12",
+          "od": "11:30",
+          "do": "12:30",
+          "vrsta": "plen",
+          "sala": "Velika sala",
+          "naslov": "Vaskulitisi",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": [
+            {
+              "oznaka": "PL 08",
+              "naslov": "ANCA vaskulitisi: od dijagnoze do održavanja remisije",
+              "predavac": "",
+              "ustanova": "",
+              "iz_inostranstva": false,
+              "jezik": "sr",
+              "sazetak": "",
+              "biografija": ""
+            }
+          ]
+        },
+        {
+          "id": "s13",
+          "od": "12:40",
+          "do": "13:10",
+          "vrsta": "usm",
+          "sala": "Sala 2",
+          "naslov": "Usmena saopštenja III, US 09 i US 10",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": []
+        },
+        {
+          "id": "s14",
+          "od": "15:00",
+          "do": "17:00",
+          "vrsta": "zaj",
+          "sala": "Velika sala",
+          "naslov": "Zajednička sesija UReS i ORS",
+          "kratak_naziv": "",
+          "napomena": "Lekari i pacijenti zajedno: pitanja iz svakodnevnog života sa reumatskom bolešću.",
+          "moderatori": [],
+          "predavanja": []
+        }
+      ]
+    },
+    {
+      "datum": "2027-10-16",
+      "tema": "Izazovi iz prakse",
+      "sesije": [
+        {
+          "id": "s15",
+          "od": "09:00",
+          "do": "10:30",
+          "vrsta": "usm",
+          "sala": "Velika sala",
+          "naslov": "Izazovi iz prakse: prikazi slučajeva",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": []
+        },
+        {
+          "id": "s17",
+          "od": "10:00",
+          "do": "12:00",
+          "vrsta": "ors",
+          "sala": "Sala 3",
+          "naslov": "ORS: radionica o fizičkoj aktivnosti",
+          "kratak_naziv": "Radionica ORS-a",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": []
+        },
+        {
+          "id": "s16",
+          "od": "10:30",
+          "do": "11:15",
+          "vrsta": "plen",
+          "sala": "Velika sala",
+          "naslov": "Prevencija infekcija i vakcinacija kod inflamatornih reumatskih bolesti",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": [
+            {
+              "oznaka": "PL 09",
+              "naslov": "Vakcinacija pre i tokom biološke terapije",
+              "predavac": "",
+              "ustanova": "",
+              "iz_inostranstva": false,
+              "jezik": "sr",
+              "sazetak": "",
+              "biografija": ""
+            }
+          ]
+        },
+        {
+          "id": "s18",
+          "od": "11:15",
+          "do": "11:45",
+          "vrsta": "usm",
+          "sala": "Sala 2",
+          "naslov": "Usmena saopštenja IV, US 11 i US 12",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": []
+        },
+        {
+          "id": "s19",
+          "od": "13:00",
+          "do": "14:00",
+          "vrsta": "op",
+          "sala": "Velika sala",
+          "naslov": "Dodela nagrada i zatvaranje kongresa",
+          "kratak_naziv": "",
+          "napomena": "",
+          "moderatori": [],
+          "predavanja": []
+        }
+      ]
+    }
+  ]
+}

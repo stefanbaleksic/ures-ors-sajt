@@ -1,0 +1,45 @@
+/* 16. POMOĆNE KLASE (učitavaju se poslednje)
+   Zamenjuju nekadašnje style="" atribute u HTML-u i JS šablonima. Bez njih CSP može da
+   zabrani inline stilove (style-src 'self', vidi _headers). Pravilo: novi razmak ili širina
+   ide ovde kao klasa, nikad kao style="". !important je namerno: klasa treba da ima istu
+   prednost koju je imao inline stil, bez obzira na redosled i specifičnost ostalih pravila.
+   Promenljive (--i, --n, --p) i dalje smeju da se postave iz JavaScript-a preko CSSOM-a
+   (el.style.setProperty), jer CSP to ne blokira. */
+
+/* razmaci */
+.u-m-0{margin:0!important}
+.u-ms-0{margin-inline-start:0!important}
+.u-mt-05{margin-top:.5rem!important}
+.u-mt-075{margin-top:.75rem!important}
+.u-mt-1{margin-top:1rem!important}
+.u-mt-15{margin-top:1.5rem!important}
+.u-mt-block{margin-top:clamp(3rem,5vw,4rem)!important}     /* blok unutar sekcije (paketi) */
+.u-mt-section{margin-top:clamp(3rem,6vw,4.5rem)!important} /* drugi deo iste sekcije (reč dobrodošlice) */
+.u-mb-1{margin-bottom:1rem!important}
+.u-mb-125{margin-bottom:1.25rem!important}
+.u-mb-15{margin-bottom:1.5rem!important}
+.u-pt-15{padding-top:1.5rem!important}
+
+/* širina reda teksta */
+.u-measure{max-width:60ch!important}
+.u-measure-62{max-width:62ch!important}
+.u-max-36{max-width:36rem!important}
+.u-max-none{max-width:none!important}
+
+.u-strong{font-weight:600!important}
+
+/* sekcija bez soft podloge, odmah ispod prethodne bele: manji gornji razmak */
+.band--open{padding-top:clamp(3rem,6vw,5.5rem)!important}
+/* Carbon tabela bez sopstvenog gornjeg razmaka i minimalne širine (u mreži) */
+.table-flush{min-width:0!important;padding-top:0!important}
+/* naslov stranice Program: nešto manji od naslova ostalih podstranica */
+.display--page{font-size:clamp(2.75rem,5vw,4rem)!important}
+.h3--lg{font-size:1.875rem!important}
+/* prazno stanje bez okvira (Moj raspored) */
+.empty--flat{border:0!important;padding-top:0!important}
+/* skriveni SVG sprajt sa ikonama */
+.sprite{position:absolute!important}
+
+/* redosled ulaska (stagger): data-d="N" postavlja --i, koje koriste .rise i [data-rv] */
+[data-d="0"]{--i:0}[data-d="1"]{--i:1}[data-d="2"]{--i:2}[data-d="3"]{--i:3}[data-d="4"]{--i:4}
+[data-d="5"]{--i:5}[data-d="6"]{--i:6}[data-d="7"]{--i:7}[data-d="8"]{--i:8}[data-d="9"]{--i:9}

@@ -1,0 +1,277 @@
+{
+  "pokrovitelji": [
+    {
+      "naziv": "Ministarstvo zdravlja Republike Srbije",
+      "kratko": "Ministarstvo zdravlja",
+      "uloga": "Pokrovitelj",
+      "url": "",
+      "logo": ""
+    },
+    {
+      "naziv": "Srpsko lekarsko društvo",
+      "kratko": "Srpsko lekarsko društvo",
+      "uloga": "Pokrovitelj",
+      "url": "",
+      "logo": ""
+    },
+    {
+      "naziv": "Zdravstveni savet Srbije",
+      "kratko": "Zdravstveni savet Srbije",
+      "uloga": "Akreditacija",
+      "url": "",
+      "logo": ""
+    }
+  ],
+  "sponzori": [
+    {
+      "naziv": "Altheon Pharma",
+      "rang": "generalni",
+      "url": "",
+      "logo": ""
+    },
+    {
+      "naziv": "Veridan Biologics",
+      "rang": "zlatni",
+      "url": "",
+      "logo": ""
+    },
+    {
+      "naziv": "Korvel Health",
+      "rang": "zlatni",
+      "url": "",
+      "logo": ""
+    },
+    {
+      "naziv": "Lumena Medical",
+      "rang": "srebrni",
+      "url": "",
+      "logo": ""
+    },
+    {
+      "naziv": "Sanovix",
+      "rang": "srebrni",
+      "url": "",
+      "logo": ""
+    },
+    {
+      "naziv": "Brevia Lab",
+      "rang": "srebrni",
+      "url": "",
+      "logo": ""
+    },
+    {
+      "naziv": "Medinor",
+      "rang": "izlagac",
+      "url": "",
+      "logo": ""
+    },
+    {
+      "naziv": "Ortex",
+      "rang": "izlagac",
+      "url": "",
+      "logo": ""
+    },
+    {
+      "naziv": "Vitapharm Balkan",
+      "rang": "izlagac",
+      "url": "",
+      "logo": ""
+    },
+    {
+      "naziv": "Fiziomed",
+      "rang": "izlagac",
+      "url": "",
+      "logo": ""
+    }
+  ],
+  "napomena": "Imena sponzora su izmišljena, kao primer rasporeda.",
+  "rok_za_sponzore": "2027-06-01",
+  "kontakt_email": "office@mondorama.rs",
+  "publika": [
+    {
+      "grupa": "Reumatolozi",
+      "udeo": 46
+    },
+    {
+      "grupa": "Specijalizanti i mladi lekari",
+      "udeo": 17
+    },
+    {
+      "grupa": "Pacijenti i članovi ORS-a",
+      "udeo": 13
+    },
+    {
+      "grupa": "Interna i opšta praksa",
+      "udeo": 13
+    },
+    {
+      "grupa": "Medicinske sestre i fizioterapeuti",
+      "udeo": 11
+    }
+  ],
+  "paketi": {
+    "nazivi": [
+      "Zlatni",
+      "Srebrni",
+      "Bronzani"
+    ],
+    "redovi": [
+      {
+        "stavka": "Cena",
+        "zlatni": "9.000 €",
+        "srebrni": "6.000 €",
+        "bronzani": "3.500 €"
+      },
+      {
+        "stavka": "Satelitski simpozijum",
+        "zlatni": "40 min",
+        "srebrni": "20 min",
+        "bronzani": "–"
+      },
+      {
+        "stavka": "Izložbeni prostor",
+        "zlatni": "20 m²",
+        "srebrni": "16 m²",
+        "bronzani": "12 m²"
+      },
+      {
+        "stavka": "Izbor pozicije štanda",
+        "zlatni": "prvi",
+        "srebrni": "drugi",
+        "bronzani": "treći"
+      },
+      {
+        "stavka": "Oglas u Zborniku",
+        "zlatni": "korice i cela strana",
+        "srebrni": "cela strana",
+        "bronzani": "pola strane"
+      },
+      {
+        "stavka": "Logo",
+        "zlatni": "sajt, bina, torba",
+        "srebrni": "sajt, bina",
+        "bronzani": "sajt"
+      },
+      {
+        "stavka": "Uključene kotizacije",
+        "zlatni": "6",
+        "srebrni": "4",
+        "bronzani": "2"
+      }
+    ]
+  },
+  "standovi": [
+    {
+      "oznaka": "A1",
+      "m2": 20,
+      "status": "res",
+      "namena": "Zlatni"
+    },
+    {
+      "oznaka": "A2",
+      "m2": 20,
+      "status": "opt",
+      "namena": "Zlatni"
+    },
+    {
+      "oznaka": "A3",
+      "m2": 20,
+      "status": "free",
+      "namena": "Zlatni"
+    },
+    {
+      "oznaka": "A4",
+      "m2": 20,
+      "status": "free",
+      "namena": "Zlatni"
+    },
+    {
+      "oznaka": "B1",
+      "m2": 16,
+      "status": "res",
+      "namena": "Srebrni"
+    },
+    {
+      "oznaka": "B2",
+      "m2": 16,
+      "status": "free",
+      "namena": "Srebrni"
+    },
+    {
+      "oznaka": "B3",
+      "m2": 16,
+      "status": "free",
+      "namena": "Srebrni"
+    },
+    {
+      "oznaka": "B4",
+      "m2": 16,
+      "status": "opt",
+      "namena": "Srebrni"
+    },
+    {
+      "oznaka": "C1",
+      "m2": 12,
+      "status": "free",
+      "namena": "Bronzani"
+    },
+    {
+      "oznaka": "C2",
+      "m2": 12,
+      "status": "res",
+      "namena": "Bronzani"
+    },
+    {
+      "oznaka": "C3",
+      "m2": 12,
+      "status": "free",
+      "namena": "Bronzani"
+    },
+    {
+      "oznaka": "C4",
+      "m2": 12,
+      "status": "free",
+      "namena": "Bronzani"
+    },
+    {
+      "oznaka": "D1",
+      "m2": 4,
+      "status": "free",
+      "namena": "Štand"
+    },
+    {
+      "oznaka": "D2",
+      "m2": 4,
+      "status": "res",
+      "namena": "Štand"
+    }
+  ],
+  "cena_standa_4m2": "1.200 €",
+  "pojedinacno": [
+    {
+      "stavka": "Štand 4 m², bez paketa",
+      "cena": "1.200 €"
+    },
+    {
+      "stavka": "Termin za satelitski simpozijum, 20 min",
+      "cena": "2.500 €"
+    },
+    {
+      "stavka": "Logo na kongresnoj torbi",
+      "cena": "1.500 €"
+    },
+    {
+      "stavka": "Trake za ID kartice",
+      "cena": "1.000 €"
+    },
+    {
+      "stavka": "Oglas u Zborniku, cela strana",
+      "cena": "600 €"
+    },
+    {
+      "stavka": "Brendirana kafe pauza",
+      "cena": "800 €"
+    }
+  ],
+  "napomena_cene": "Cene su primer, bez PDV-a."
+}

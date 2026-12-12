@@ -1,0 +1,68 @@
+/* 2. OSNOVA
+   Podloga, tipografija, omotač, pojasevi i zaglavlja sekcija. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--hdr-space) + 2.5rem);scroll-behavior:smooth}
+body{margin:0;background:var(--cds-background);color:var(--cds-text-primary);font:400 1rem/1.5 var(--font-text);letter-spacing:0;overflow-x:clip}
+main{padding-top:0}
+[hidden]{display:none!important}
+p{margin:0}
+
+.display,.h2,.h3,.figure{font-family:var(--font-display);font-weight:500;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.display{font-size:var(--type-display);line-height:1.02}
+.h2{font-size:var(--type-h2);line-height:1.08}
+.h3{font-size:var(--type-h3);line-height:1.2;letter-spacing:-.01em}
+.figure{font-size:var(--type-figure);line-height:1;color:var(--figure);font-variant-numeric:tabular-nums}
+.lead{font-size:1.125rem;line-height:1.55;color:var(--cds-text-secondary);max-width:62ch}
+.muted{color:var(--cds-text-secondary)}
+.helper{font-size:.875rem;line-height:1.45;color:var(--cds-text-helper)}
+.eyebrow{font-size:.875rem;font-weight:600;color:var(--cds-text-secondary)}
+.nowrap{white-space:nowrap}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.band{padding-block:clamp(3rem,6vw,5.5rem);background:var(--cds-background);color:var(--cds-text-primary)}
+.band--soft{background:var(--band-soft)}
+.band--tight{padding-block:clamp(2rem,4vw,3rem)}
+.band + .band:not(.band--soft):not(.zone-brand):not(.cds--g100){padding-top:0}
+
+/* zaglavlje sekcije: naslov levo, uvod i link desno, poravnati na dno */
+.sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.25rem 4rem;align-items:end;margin-bottom:2.5rem}
+.sec-head__aside{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;padding-bottom:.375rem}
+.sec-head__aside:empty{display:none}
+.sec-head__aside .lead{font-size:1rem;line-height:1.6}
+@media(max-width:66rem){.sec-head{grid-template-columns:minmax(0,1fr)}.sec-head__aside{padding-bottom:0}}
+
+/* mali numerisani naslov iznad naslova sekcije: „04 / Program“ */
+.kicker{font:600 .75rem/1.3 var(--font-text);letter-spacing:.14em;text-transform:uppercase;color:var(--cds-link-primary);margin:0 0 1rem}
+/* jedna reč u naslovu u kurzivu i boji brenda */
+.accent{font-style:italic;font-weight:400;color:var(--cds-link-primary);letter-spacing:-.01em}
+.hero .accent{color:#c3ccff}
+.h2 .accent,.display .accent{padding-inline-end:.04em}
+
+/* tekst-link sa strelicom: → unutar sajta, ↗ spoljni sajt */
+.go{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:600;color:var(--cds-link-primary);text-decoration:none}
+.go:hover{text-decoration:underline;text-underline-offset:.2em}
+.go:focus{outline:2px solid var(--cds-focus);outline-offset:2px}
+.go svg{fill:currentColor;transition:transform .16s var(--ease)}
+.go:hover svg{transform:translateX(.25rem)}
+.go--ext:hover svg{transform:translate(.15rem,-.15rem)}
+
+.grid{display:grid;gap:2rem}
+.grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid--tiles{gap:1px;background:var(--cds-border-subtle);border:1px solid var(--cds-border-subtle)}
+.grid--tiles > *{background:var(--cds-layer)}
+@media(max-width:66rem){.grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:42rem){.grid--2,.grid--3{grid-template-columns:minmax(0,1fr)}}
+
+.scroll-x{overflow-x:auto}
+.stack-sm > * + *{margin-top:.5rem}
+.stack-md > * + *{margin-top:1rem}
+
+/* Carbon dugmad: u nizu i preko cele širine na telefonu */
+.btn-row{display:flex;flex-wrap:wrap;gap:1rem}
+@media(max-width:42rem){.btn-row .cds--btn,.btn-block-sm{width:100%;max-width:none}}
+.cds--btn{text-decoration:none}
+
+/* ikone iz sprajta nasleđuju boju teksta */
+.ico{fill:currentColor;flex:none}
+.cds--btn .ico.cds--btn__icon{fill:currentColor}

@@ -1,0 +1,91 @@
+{
+  "naziv": "Kongres reumatologa i obolelih od reumatskih bolesti Srbije",
+  "naziv_kratko": "UReS/ORS 2027",
+  "naziv_en": "Serbian Congress of Rheumatology 2027",
+  "izdanje": "Nacionalni kongres sa međunarodnim učešćem",
+  "opis": "Godišnji kongres Udruženja reumatologa Srbije i Udruženja obolelih od reumatskih bolesti Srbije: plenarna predavanja, usmene i poster prezentacije, zajednička sesija lekara i pacijenata. Do 13 bodova KME.",
+  "opis_en": "Annual congress of the Serbian Rheumatology Association and the Serbian Association of People with Rheumatic Diseases: plenary lectures, oral and poster presentations and a joint session of doctors and patients.",
+  "nadnaslov": "Godišnji kongres",
+  "url_sajta": "https://ures-ors-sajt.stefanbaleksic.com",
+  "datum_od": "2027-10-13",
+  "vreme_od": "15:00",
+  "datum_do": "2027-10-16",
+  "vreme_do": "14:00",
+  "vremenska_zona": "Europe/Belgrade",
+  "datum_tekst": "13–16. oktobar 2027",
+  "datum_tekst_en": "13–16 October 2027",
+  "mesto": {
+    "naziv": "Hotel Zepter",
+    "adresa": "[adresa hotela, proveriti]",
+    "grad": "Vrnjačka Banja",
+    "postanski_broj": "36210",
+    "drzava": "RS",
+    "geo": {
+      "lat": 43.6213,
+      "lon": 20.8944
+    },
+    "mapa_url": "https://www.openstreetmap.org/?mlat=43.6213&mlon=20.8944#map=15/43.6213/20.8944"
+  },
+  "organizatori": [
+    {
+      "naziv": "Udruženje reumatologa Srbije",
+      "skraceno": "UReS",
+      "uloga": "Organizator",
+      "url": "https://ures.org.rs"
+    },
+    {
+      "naziv": "Udruženje obolelih od reumatskih bolesti Srbije",
+      "skraceno": "ORS",
+      "uloga": "Suorganizator",
+      "url": "https://ors.rs"
+    }
+  ],
+  "tehnicki_organizator": {
+    "naziv": "Mondorama doo Niš",
+    "url": "https://mondorama.rs",
+    "email": "office@mondorama.rs"
+  },
+  "kontakti": [
+    {
+      "tema": "Naučni program",
+      "email": "ures@ures.org.rs"
+    },
+    {
+      "tema": "Registracija i smeštaj",
+      "email": "office@mondorama.rs"
+    }
+  ],
+  "registracija_url": "",
+  "sazeci_url": "",
+  "akreditacija": {
+    "ustanova": "Zdravstveni savet Srbije",
+    "evidencioni_broj": "A-1-1412/27",
+    "bodovi": [
+      {
+        "uloga": "Predavač",
+        "bodovi": 13
+      },
+      {
+        "uloga": "Usmeno saopštenje",
+        "bodovi": 11
+      },
+      {
+        "uloga": "Poster prezentacija",
+        "bodovi": 9
+      },
+      {
+        "uloga": "Pasivno učešće",
+        "bodovi": 8
+      }
+    ]
+  },
+  "drustvene_mreze": [],
+  "seo": {
+    "naslov": "UReS/ORS 2027, Vrnjačka Banja, 13–16. oktobar",
+    "opis": "Kongres reumatologa i obolelih od reumatskih bolesti Srbije, 13–16. oktobar 2027, hotel Zepter, Vrnjačka Banja. Program, kotizacija, sažeci i smeštaj.",
+    "og_slika": "/img/cms/ures-ors-2027.jpg"
+  },
+  "napomena_primer": "Datumi, cene i sponzori su primer dok ne stignu pravi podaci za 2027.",
+  "indeksiranje": false,
+  "bezbednost_kontakt": "ures@ures.org.rs"
+}

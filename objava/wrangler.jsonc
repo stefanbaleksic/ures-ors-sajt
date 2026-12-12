@@ -1,0 +1,16 @@
+// Cloudflare Worker koji služi gotov sajt (samo statički fajlovi iz dist/, bez koda na serveru).
+// Prva adresa: ures-ors-sajt.stefanbaleksic.com (zona stefanbaleksic.com je već na Cloudflare-u,
+// pa custom_domain sam napravi DNS zapis i sertifikat). Kad stigne pravi domen kongresa,
+// doda se ovde u "routes" ili u Cloudflare-u: Workers › ures-ors-sajt › Settings › Domains & Routes.
+{
+  "name": "ures-ors-sajt",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "ures-ors-sajt.stefanbaleksic.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "../dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -1,0 +1,70 @@
+# Objava sajta: posle svake izmene (i kad Pages CMS sačuva sadržaj) sajt se ponovo pravi i šalje na Cloudflare.
+#   main  → ures-ors-sajt.stefanbaleksic.com
+#   nacrt → probna adresa ures-ors-sajt-nacrt.<nalog>.workers.dev (noindex)
+# Svake noći se sajt pravi ponovo, da se statusi rokova („Završeno“, „Otvoreno“) sami pomere.
+# Uključivanje (jednom): CMS.md, deo „Objava“.
+name: Objava sajta
+
+on:
+  push:
+    branches: [main, nacrt]
+    paths-ignore: ["**.md", "cms/**"]
+  workflow_dispatch:
+  schedule:
+    - cron: "5 23 * * *"   # posle ponoći po beogradskom vremenu (zimi)
+
+concurrency:
+  group: objava-${{ github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write   # Issue „Objava sajta nije uspela“
+
+jobs:
+  objava:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NACRT: ${{ github.ref_name == 'nacrt' && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python biblioteke
+        run: pip install -r alati/requirements.txt
+
+      - name: Provera sadržaja
+        run: python3 alati/build.py --provera
+
+      - name: Pravljenje sajta
+        run: python3 alati/build.py
+
+      - name: Objava na Cloudflare
+        if: ${{ vars.OBJAVA_UKLJUCENA == 'da' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ "$NACRT" = "1" ]; then
+            npx --yes wrangler@4 deploy --config objava/wrangler-nacrt.jsonc
+          else
+            npx --yes wrangler@4 deploy --config objava/wrangler.jsonc
+          fi
+
+      - name: Obaveštenje kad objava ne uspe
+        if: ${{ failure() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ADRESA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TEKST="Objava (${{ github.ref_name }}) nije uspela: $ADRESA. Sajt je ostao kakav je bio. Najčešće je uzrok greška u sadržaju; poruka je u koraku „Provera sadržaja“."
+          BROJ=$(gh issue list --state open --label objava --json number -q '.[0].number' 2>/dev/null || true)
+          if [ -n "$BROJ" ]; then gh issue comment "$BROJ" --body "$TEKST"
+          else
+            gh label create objava --color B60205 2>/dev/null || true
+            gh issue create --title "Objava sajta nije uspela" --label objava --body "$TEKST"
+          fi

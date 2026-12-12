@@ -1,0 +1,76 @@
+/* 3. ZAGLAVLJE I PODNOŽJE
+   Carbon UI Shell (cds--header, cds--side-nav) i podnožje. */
+/* Plutajuće zaglavlje: odvojeno od gornje i bočnih ivica, poravnato sa sadržajem */
+.cds--header{
+  top:var(--hdr-gap);inset-inline:max(var(--hdr-gap),calc((100% - var(--wrap)) / 2));
+  block-size:var(--header-h);padding-inline-end:0;
+  background:var(--cds-background);border:1px solid var(--cds-border-subtle);
+  box-shadow:0 .75rem 2rem -.75rem rgba(10,15,51,.28),0 .125rem .375rem rgba(10,15,51,.08);
+  transition:box-shadow .2s var(--ease),background-color .2s var(--ease)}
+.cds--header.is-scrolled{box-shadow:0 1rem 2.5rem -.75rem rgba(10,15,51,.38),0 .125rem .5rem rgba(10,15,51,.12)}
+.cds--g100 .cds--header{box-shadow:0 .75rem 2rem -.75rem rgba(0,0,0,.7)}
+
+/* znak kongresa + naziv */
+.cds--header__name{gap:.75rem;padding-inline:1rem 1.5rem;text-decoration:none}
+.brand-mark{flex:none;width:2.75rem;height:2.75rem;display:block}
+.brand-mark text{font-family:var(--font-display);font-weight:600}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text b{font:600 1.25rem/1.1 var(--font-display);letter-spacing:-.01em;color:var(--cds-text-primary);white-space:nowrap}
+.brand-text small{font:500 .75rem/1.3 var(--font-text);color:var(--cds-text-secondary);white-space:nowrap;margin-top:.125rem}
+
+/* linkovi: krupniji, tamniji, jasna podvlaka */
+.cds--header__nav{padding-inline-start:.5rem}
+.cds--header .cds--header__menu-item{block-size:100%;padding-inline:.875rem;font-size:.9375rem;font-weight:500;color:var(--cds-text-primary);background:transparent;letter-spacing:0}
+.cds--header .cds--header__menu-item:hover{background:var(--cds-layer-hover);color:var(--cds-link-primary)}
+.cds--header__menu-item::after{content:"";position:absolute;inset-inline:.875rem;bottom:.625rem;height:2px;background:var(--cds-border-interactive);transform:scaleX(0);transform-origin:left;transition:transform .18s var(--ease)}
+.cds--header__menu-item:hover::after{transform:scaleX(1);opacity:.45}
+.cds--header .cds--header__menu-item.cds--header__menu-item--current,.cds--header a.cds--header__menu-item[aria-current=page]{color:var(--cds-link-primary);font-weight:600}
+.cds--header .cds--header__menu-item.cds--header__menu-item--current::after,.cds--header a.cds--header__menu-item[aria-current=page]::after{inset-inline:.875rem;inset-block-end:.625rem;inline-size:auto;block-size:3px;transform:scaleX(1);opacity:1}
+
+.cds--header__global{align-items:stretch;gap:0;height:100%}
+.shell-lang{display:flex;align-items:center;font-size:.875rem;font-weight:600;padding-inline:1rem;white-space:nowrap}
+.shell-lang span{font-weight:400;color:var(--cds-text-secondary);margin-inline-start:.25rem}
+.cds--header .cds--btn{min-height:100%;height:100%;padding-block:0;align-items:center;font-size:.9375rem;font-weight:600;padding-inline:1.5rem}
+.cds--header__action{block-size:100%;inline-size:var(--header-h)}
+
+/* mobilni meni: ispod plutajućeg zaglavlja, iste širine */
+.cds--side-nav.cds--side-nav--ux{inset-block-start:calc(var(--hdr-space) + .375rem);inset-inline-start:max(var(--hdr-gap),calc((100% - var(--wrap)) / 2));block-size:auto!important;inset-block-end:auto;padding-block:.5rem;max-block-size:calc(100dvh - var(--hdr-space) - 1rem);border:1px solid var(--cds-border-subtle);box-shadow:0 1rem 2rem -.75rem rgba(10,15,51,.3)}
+.cds--side-nav.cds--side-nav--ux:not(.cds--side-nav--expanded){display:none}
+.cds--side-nav.cds--side-nav--expanded{inline-size:min(20rem,calc(100% - 2 * var(--hdr-gap)))}
+.cds--side-nav__link{text-decoration:none}
+.cds--side-nav .cds--side-nav__link-text{font-size:1rem;font-weight:500;color:var(--cds-text-primary)}
+.cds--side-nav .cds--side-nav__link{min-block-size:3rem}
+.cds--side-nav__overlay{inset-block-start:0}
+
+/* širine: puni meni tek od 75rem, ispod toga hamburger */
+@media(max-width:82rem){.brand-text small{display:none}}
+@media(max-width:75rem){
+  .cds--header__nav{display:none}
+  .cds--header__menu-toggle__hidden{display:inline-flex}
+}
+@media(min-width:75rem){.cds--side-nav,.cds--side-nav__overlay{display:none}}
+@media(max-width:42rem){
+  .cds--header__name{padding-inline:.25rem .5rem;gap:.5rem}
+  .brand-mark{width:2.25rem;height:2.25rem}
+  .brand-text b{font-size:1.0625rem}
+  .shell-lang{display:none}
+  .cds--header .cds--btn{padding-inline:1rem}
+  .cds--header .cds--btn .cds--btn__icon{display:none}
+}
+@media(max-width:66rem){.shell-lang{display:none}}
+
+.footer{padding-block:4rem 2rem}
+.footer__grid{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:2rem}
+.footer .footer__brand{color:var(--cds-text-primary);font:500 1.75rem/1.1 var(--font-display)}
+.footer h3{font-size:.875rem;font-weight:600;margin:0 0 .5rem;color:var(--cds-text-primary)}
+.footer p,.footer address{font-style:normal;color:var(--cds-text-secondary);font-size:.875rem;line-height:1.6}
+.footer__link{margin-top:.5rem}
+.footer__note{margin-top:3rem;max-width:none}
+.footer .cds--inline-notification{max-width:none;min-width:0}
+@media(max-width:66rem){.footer__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:42rem){.footer__grid{grid-template-columns:minmax(0,1fr)}}
+
+/* 7.8 Podnožje: mapa sajta */
+.footer__map{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.25rem}
+.footer__map a{color:var(--cds-text-secondary);font-size:.875rem;text-decoration:none;display:inline-block;padding-block:.25rem}
+.footer__map a:hover{color:var(--cds-text-primary);text-decoration:underline}

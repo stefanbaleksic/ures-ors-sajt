@@ -1,0 +1,55 @@
+{
+  "id": "arhiva",
+  "naslov_u_meniju": "Arhiva",
+  "seo_naslov": "Arhiva kongresa, zbornici i nagrade · UReS/ORS",
+  "seo_opis": "Prethodni kongresi reumatologa Srbije: programi, zbornici sažetaka i dobitnici nagrada po godinama.",
+  "og_slika": "",
+  "heroj": {
+    "kicker": "Arhiva",
+    "naslov": "Prethodni kongresi. | Zbornici i *nagrade*.",
+    "uvod": "Programi, zbornici radova i dobitnici nagrada od prethodnih godina.",
+    "cinjenice": [
+      {
+        "oznaka": "poslednji kongres",
+        "vrednost": "2026"
+      },
+      {
+        "oznaka": "učesnika 2026.",
+        "vrednost": "412"
+      },
+      {
+        "oznaka": "nagrada godišnje",
+        "vrednost": "6"
+      }
+    ]
+  },
+  "sekcije": [
+    {
+      "id": "arhiva-kongresi",
+      "u_meniju": "Kongresi",
+      "kicker": "Kongresi",
+      "naslov": "Godina po *godina*.",
+      "uvod": "",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "arhiva-zbornici",
+      "u_meniju": "Zbornici",
+      "kicker": "Zbornici radova",
+      "naslov": "Svi sažeci, *pretraživi*.",
+      "uvod": "Na novom sajtu zbornik je stranica, ne samo PDF: pretraga po autoru, temi i godini.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "arhiva-nagrade",
+      "u_meniju": "Nagrade",
+      "kicker": "Nagrade",
+      "naslov": "Dobitnici *nagrada*.",
+      "uvod": "",
+      "link_tekst": "",
+      "link": ""
+    }
+  ]
+}

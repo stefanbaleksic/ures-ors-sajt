@@ -1,0 +1,56 @@
+{
+  "blok_soba_do": "2027-09-01",
+  "hoteli": [
+    {
+      "naziv": "Zepter",
+      "zvezdice": 4,
+      "opis": "Sve kongresne sale, izložba i postavka postera",
+      "do_sala": "u hotelu",
+      "cena_nocenja": "78 €",
+      "glavni": true
+    },
+    {
+      "naziv": "Fontana",
+      "zvezdice": 4,
+      "opis": "Pored šetališta, bazen sa termalnom vodom",
+      "do_sala": "oko 400 m",
+      "cena_nocenja": "72 €",
+      "glavni": false
+    },
+    {
+      "naziv": "Tonanti",
+      "zvezdice": 4,
+      "opis": "Mirniji deo banje, spa centar",
+      "do_sala": "oko 700 m",
+      "cena_nocenja": "70 €",
+      "glavni": false
+    }
+  ],
+  "putevi": [
+    {
+      "ikona": "car",
+      "naslov": "Automobilom",
+      "tekst": "Iz Beograda oko 2 h 30 min, autoputem do Kraljeva ili Kruševca. Učesnici sa ID karticom parkiraju besplatno kod hotela Zepter."
+    },
+    {
+      "ikona": "bus",
+      "naslov": "Autobusom",
+      "tekst": "Redovne linije iz Beograda, Niša, Kraljeva i Kruševca. Autobuska stanica je u centru, oko 10 minuta hoda do hotela Zepter."
+    },
+    {
+      "ikona": "train",
+      "naslov": "Vozom",
+      "tekst": "Stanica Vrnjačka Banja na pruzi Kraljevo–Stalać. Od stanice do hotela taksijem oko 5 minuta."
+    },
+    {
+      "ikona": "plane",
+      "naslov": "Avionom",
+      "tekst": "Aerodrom Morava kod Kraljeva oko 35 km, Niš oko 120 km, Beograd oko 200 km. Za predavače organizujemo prevoz sa aerodroma."
+    },
+    {
+      "ikona": "bus",
+      "naslov": "Prevoz za članove ORS-a",
+      "tekst": "Organizovan iz Beograda, Novog Sada, Niša i Kragujevca, u sklopu ORS paketa. Polasci se objavljuju mesec dana pred kongres."
+    }
+  ]
+}

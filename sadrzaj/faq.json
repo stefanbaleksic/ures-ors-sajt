@@ -1,0 +1,54 @@
+{
+  "pitanja": [
+    {
+      "id": "",
+      "pitanje": "Kako se prijavljujem i kada je prijava potvrđena?",
+      "odgovor": "<p>Prijava je moguća isključivo preko sajta kongresa. Registracija je potvrđena kada uplatite kotizaciju; potvrda stiže na e-mail. Članovi ORS-a imaju posebnu prijavu.</p>"
+    },
+    {
+      "id": "",
+      "pitanje": "Kako i kome plaćam?",
+      "odgovor": "<p>Uplata ide preko tehničkog organizatora Mondorama doo Niš, u dinarskoj protivvrednosti po srednjem kursu NBS na dan uplate. Broj računa i poziv na broj stižu u potvrdi prijave.</p>"
+    },
+    {
+      "id": "",
+      "pitanje": "Da li je PDV uračunat u cenu?",
+      "odgovor": "<p>Cene paketa sa smeštajem uključuju PDV. Za kotizaciju PDV se ne iskazuje, po članu 35, stav 7 Zakona o PDV-u, pa je iznos koji vidite i iznos koji plaćate.</p>"
+    },
+    {
+      "id": "",
+      "pitanje": "Gde je smeštaj i kako se dodeljuju sobe?",
+      "odgovor": "<p>Smeštaj je u hotelima Zepter, Fontana i Tonanti (4*), u dvokrevetnim sobama sa doručkom. Sobe se dodeljuju po redosledu prijave i uplate. Kongresne sale su u hotelu Zepter, sa kapacitetom do 1.400 mesta.</p>"
+    },
+    {
+      "id": "",
+      "pitanje": "Kako da stignem u Vrnjačku Banju?",
+      "odgovor": "<p>Vrnjačka Banja je oko 200 km od Beograda, 25 km od Kraljeva i 110 km od Niša. Za članove ORS-a organizovan je prevoz iz Beograda, Novog Sada, Niša i Kragujevca. Učesnici sa ID karticom parkiraju besplatno na parkingu hotela Zepter.</p>"
+    },
+    {
+      "id": "",
+      "pitanje": "Kako dobijam bodove i sertifikat?",
+      "odgovor": "<p>Posle kongresa popunite evaluacioni list i sertifikat stiže na e-mail koji ste ostavili pri prijavi. Broj bodova zavisi od vrste učešća:</p><ul><li>predavač 13</li><li>usmeno saopštenje 11</li><li>poster prezentacija 9</li><li>pasivno učešće 8</li></ul><p>Evidencioni broj akreditacije: A-1-1412/27.</p>"
+    },
+    {
+      "id": "",
+      "pitanje": "Kako prijavljujem sažetak i kako izgleda izlaganje?",
+      "odgovor": "<p>Sažetak šaljete preko sajta do 25. avgusta 2027. Usmeno saopštenje traje 10 minuta uz 5 minuta diskusije, poster 3 minuta uz 2 minuta diskusije. Prezentacije pripremite u PowerPointu, format 16:9, i predajte tehničkoj službi najkasnije sat pre sesije. Svi posteri se štampaju u Zborniku radova.</p>"
+    },
+    {
+      "id": "",
+      "pitanje": "Mogu li da otkažem registraciju?",
+      "odgovor": "<p>Da, pismenim otkazom. Povraćaj zavisi od toga koliko dana pre kongresa otkažete:</p><ul><li>29 do 20 dana: 80%</li><li>19 do 15 dana: 60%</li><li>14 do 10 dana: 20%</li><li>9 do 6 dana: 10%</li><li>5 dana ili manje: bez povraćaja</li></ul>"
+    },
+    {
+      "id": "",
+      "pitanje": "Koje se nagrade dodeljuju?",
+      "odgovor": "<p>Za najbolju usmenu prezentaciju, najbolji poster, najbolji prikaz slučaja u sesiji „Izazovi iz prakse“, najveći doprinos između dva kongresa (do 40 i preko 40 godina) i plaketa za životno delo. Prijave za doprinos šaljete na ures@ures.org.rs do 30. septembra 2027.</p>"
+    },
+    {
+      "id": "faq-sponzori",
+      "pitanje": "Kako naša kompanija može da bude sponzor?",
+      "odgovor": "<p>Postoje zlatni, srebrni i bronzani paket, sa simpozijumom od 40 minuta, izložbenim prostorom od 12 do 20 m² i oglasima u Zborniku radova. Moguć je i zakup pojedinačnog termina, štanda od 4 m² ili oglasa. Zlatni sponzor prvi bira poziciju štanda. Kontakt: office@mondorama.rs.</p>"
+    }
+  ]
+}
