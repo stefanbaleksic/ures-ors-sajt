@@ -118,7 +118,7 @@ const calmM=matchMedia('(prefers-reduced-motion: reduce)');
 const veil=document.createElement('div');veil.className='veil veil--plain';veil.setAttribute('aria-hidden','true');
 document.body.appendChild(veil);
 let busy=null;
-const replay=v=>{for(const el of v.querySelectorAll('.hero .rise')){el.style.animation='none';void el.offsetWidth;el.style.animation=''}};
+const replay=v=>{for(const el of v.querySelectorAll('.hero .rise')){el.style.animation='none';void el.offsetWidth;el.style.animation=''}window.Naslovi&&Naslovi.play(v)};
 async function swap(v,act){
   const go=()=>{show(v);v.classList.remove('is-entering');act();menu(false);spy()};
   if(window.Prelaz&&Prelaz.ok){
@@ -130,7 +130,7 @@ async function swap(v,act){
   const cover=veil.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'});
   veil.classList.add('is-on');
   await cover.finished.catch(()=>{});
-  go();
+  go();replay(v);
   await new Promise(r=>setTimeout(r,90));
   const lift=veil.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:620,easing:'cubic-bezier(.65,0,.2,1)',fill:'forwards'});
   await lift.finished.catch(()=>{});

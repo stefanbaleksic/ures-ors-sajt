@@ -3,7 +3,7 @@
    Kešira samo zahteve ka istom domenu (ne tuđe adrese). U Claude pregledu (artifact) se ne pokreće.
    U dist/ alati/seo.py upisuje pravi spisak fajlova (sa ?v=heš) i novu verziju keša V. */
 const V='ures27-v2';
-const SHELL=['./','index.html','js/tema.js','js/data.js','js/gradient.js','js/app.js','js/pages.js','js/reg.js','js/raspored.js','js/prelaz.js','js/shell.js','img/kongres-znak.svg'];
+const SHELL=['./','index.html','js/tema.js','js/data.js','js/gradient.js','js/app.js','js/pages.js','js/reg.js','js/raspored.js','js/naslovi.js','js/prelaz.js','js/shell.js','img/kongres-znak.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 /* stara verzija keša se briše čim nova preuzme */
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
