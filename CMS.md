@@ -48,7 +48,7 @@ Ako objava ne uspe (npr. dve sesije sa istom oznakom), sajt ostaje kakav je bio,
 3. **Uključiti objavu.** Isto mesto, kartica Variables: `OBJAVA_UKLJUCENA` = `da`.
    Prva objava napravi Worker `ures-ors-sajt` i poddomen `ures-ors-sajt.stefanbaleksic.com` (DNS i sertifikat sami).
 4. **Grana nacrt.** Na GitHub-u napravite granu `nacrt` od `main` (Branches › New branch).
-5. **CMS.** Postavite Pages CMS po `cms/UPUTSTVO.md` (ili koristite postojeći ORS CMS, vidi tamo) i dodajte ovaj repo.
+5. **CMS.** Postavite Pages CMS po `UPUTSTVO.md` iz repoa [ures-ors-cms](https://github.com/stefanbaleksic/ures-ors-cms) (ili koristite postojeći ORS CMS, vidi tamo) i dodajte ovaj repo.
 
 ### Pravi domen i indeksiranje
 

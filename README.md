@@ -5,7 +5,7 @@ Sadržaj (datumi, rokovi, kotizacije, program, predavači, vesti, česta pitanja
 menja u **Pages CMS-u**, bez programiranja. Postavka je ista kao za ORS sajt (`stefanbaleksic/ors-website`).
 
 - Probna adresa: https://ures-ors-sajt.stefanbaleksic.com (Cloudflare Worker `ures-ors-sajt`)
-- CMS: https://ures-ors-cms.stefanbaleksic.com (Pages CMS 3 u izgledu kongresa, folder `cms/`)
+- CMS: https://ures-ors-cms.stefanbaleksic.com (Pages CMS 3 u izgledu kongresa, poseban repo [ures-ors-cms](https://github.com/stefanbaleksic/ures-ors-cms))
 - Uputstvo za urednike i za uključivanje objave: [CMS.md](CMS.md)
 
 ## Struktura
@@ -19,7 +19,7 @@ menja u **Pages CMS-u**, bez programiranja. Postavka je ista kao za ORS sajt (`s
 | `alati/seo.py` | SEO i bezbednost: `<head>` po stranici, JSON-LD, robots, sitemap, llms.txt, security.txt, `_headers` (CSP) |
 | `objava/` | Cloudflare (`wrangler.jsonc` za sajt, `wrangler-nacrt.jsonc` za probnu granu) i stranica 404 |
 | `.github/workflows/` | `objava.yml` (pravi i objavljuje posle svake izmene i svake noći), `objavi-nacrt.yml` (dugme u CMS-u) |
-| `cms/` | Pages CMS 3 za Cloudflare u izgledu kongresa; postavlja se posebno, vidi `cms/UPUTSTVO.md` |
+| (CMS) | Pages CMS je u posebnom repou [stefanbaleksic/ures-ors-cms](https://github.com/stefanbaleksic/ures-ors-cms), vidi njegov `UPUTSTVO.md` |
 
 ## Lokalno
 

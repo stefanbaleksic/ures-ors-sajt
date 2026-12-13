@@ -8,3 +8,4 @@ cms/.wrangler/
 cms/.env*
 !cms/.env.example
 build/
+cms/
