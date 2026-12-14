@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write   # grana „objava“ (privremena objava preko objava/github-izvor.js)
   issues: write   # Issue „Objava sajta nije uspela“
 
 jobs:
@@ -42,6 +42,24 @@ jobs:
 
       - name: Pravljenje sajta
         run: python3 alati/build.py
+
+      # Dok nema Cloudflare tajni: gotov sajt ide u granu „objava“ (ili „objava-nacrt“),
+      # odakle ga služi Worker iz objava/github-izvor.js. Fajlovi su u folderu <commit>/,
+      # pa se stara verzija nikad ne meša sa novom.
+      - name: Objava u granu za Worker
+        if: ${{ vars.OBJAVA_UKLJUCENA != 'da' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          GRANA=$([ "$NACRT" = "1" ] && echo objava-nacrt || echo objava)
+          mkdir -p /tmp/objava && mv dist "/tmp/objava/$GITHUB_SHA"
+          cd /tmp/objava
+          echo "$GITHUB_SHA" > VERZIJA
+          git init -q -b "$GRANA"
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Objava sajta ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$GRANA"
 
       - name: Objava na Cloudflare
         if: ${{ vars.OBJAVA_UKLJUCENA == 'da' }}
