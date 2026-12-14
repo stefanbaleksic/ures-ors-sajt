@@ -1,0 +1,4 @@
+Contact: mailto:ures@ures.org.rs
+Expires: 2027-12-14T00:00:00Z
+Preferred-Languages: sr, en
+Canonical: https://ures-ors-sajt.stefanbaleksic.com/.well-known/security.txt
