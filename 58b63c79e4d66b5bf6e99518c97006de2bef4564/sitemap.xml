@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://ures-ors-sajt.stefanbaleksic.com/</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn" href="https://ures-ors-sajt.stefanbaleksic.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ures-ors-sajt.stefanbaleksic.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ures-ors-sajt.stefanbaleksic.com/"/>
+  </url>
+  <url><loc>https://ures-ors-sajt.stefanbaleksic.com/program/</loc>
+  </url>
+  <url><loc>https://ures-ors-sajt.stefanbaleksic.com/registracija/</loc>
+  </url>
+  <url><loc>https://ures-ors-sajt.stefanbaleksic.com/predavaci/</loc>
+  </url>
+  <url><loc>https://ures-ors-sajt.stefanbaleksic.com/smestaj/</loc>
+  </url>
+  <url><loc>https://ures-ors-sajt.stefanbaleksic.com/arhiva/</loc>
+  </url>
+  <url><loc>https://ures-ors-sajt.stefanbaleksic.com/sponzorstvo/</loc>
+  </url>
+  <url><loc>https://ures-ors-sajt.stefanbaleksic.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn" href="https://ures-ors-sajt.stefanbaleksic.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ures-ors-sajt.stefanbaleksic.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ures-ors-sajt.stefanbaleksic.com/"/>
+  </url>
+</urlset>
