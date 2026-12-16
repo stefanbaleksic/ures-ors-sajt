@@ -53,8 +53,17 @@ const pv=()=>prog.classList.toggle('cds--progress--vertical',pmq.matches);pv();p
 /* ---------- odbrojavanje ---------- */
 const T0=new Date((window.KONGRES&&KONGRES.kongres.pocetak)||'2027-10-13T15:00:00+02:00').getTime(); /* početak iz CMS-a */
 const pad=n=>String(n).padStart(2,'0');
-function tick(){let ms=Math.max(0,T0-Date.now());const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;$('cdD').textContent=d;$('cdH').textContent=pad(h);$('cdM').textContent=pad(Math.floor(ms/6e4))}
-tick();setInterval(tick,30000);
+/* svaka cifra je svoj span; kad se promeni, nova cifra sklizne odozgo (bez toga uz smanjeno kretanje) */
+const cdCalm=matchMedia('(prefers-reduced-motion: reduce)');
+function setNum(id,txt){
+  const el=$(id);if(!el)return;
+  if(el.children.length!==txt.length)el.innerHTML=[...txt].map(()=>'<span class="cd__d"></span>').join('');
+  [...txt].forEach((ch,i)=>{const s=el.children[i];if(s.textContent===ch)return;const first=!s.textContent;s.textContent=ch;
+    if(!first&&!cdCalm.matches&&s.animate)s.animate([{transform:'translateY(-55%)',opacity:0},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'})});
+}
+function tick(){let ms=Math.max(0,T0-Date.now());const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);ms-=m*6e4;
+  setNum('cdD',String(d));setNum('cdH',pad(h));setNum('cdM',pad(m));setNum('cdS',pad(Math.floor(ms/1000)))}
+tick();setInterval(tick,1000);
 
 /* ---------- stranica programa ---------- */
 /* stanje stranice programa; Moj raspored se čuva u localStorage (ključ ures27mine) */

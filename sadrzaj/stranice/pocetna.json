@@ -87,27 +87,39 @@
   "u_saradnji_sa": [
     {
       "naziv": "UReS",
-      "uloga": "Organizator"
+      "uloga": "Organizator",
+      "logo": "/img/cms/logo/ures.svg",
+      "visina": 56
     },
     {
       "naziv": "ORS",
-      "uloga": "Suorganizator"
+      "uloga": "Suorganizator",
+      "logo": "/img/cms/logo/ors.svg",
+      "visina": 46
     },
     {
       "naziv": "Ministarstvo zdravlja",
-      "uloga": "Pokrovitelj"
+      "uloga": "Pokrovitelj",
+      "logo": "/img/cms/logo/ministarstvo-zdravlja.svg",
+      "visina": 40
     },
     {
       "naziv": "Srpsko lekarsko društvo",
-      "uloga": "Pokrovitelj"
+      "uloga": "Pokrovitelj",
+      "logo": "/img/cms/logo/sld.svg",
+      "visina": 54
     },
     {
       "naziv": "Zdravstveni savet Srbije",
-      "uloga": "Akreditacija"
+      "uloga": "Akreditacija",
+      "logo": "/img/cms/logo/zdravstveni-savet.svg",
+      "visina": 40
     },
     {
       "naziv": "Altheon Pharma",
-      "uloga": "Generalni sponzor"
+      "uloga": "Generalni sponzor",
+      "logo": "/img/cms/logo/altheon.svg",
+      "visina": 38
     }
   ],
   "rec_dobrodoslice": {
@@ -118,7 +130,7 @@
     ],
     "ime": "Prof. dr Gorica Ristić",
     "uloga": "Predsednik organizacionog odbora, Vojnomedicinska akademija, Beograd",
-    "fotografija": ""
+    "fotografija": "/img/cms/ljudi/gorica-ristic.jpg"
   },
   "ishodi": [
     {

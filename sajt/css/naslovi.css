@@ -1,0 +1,36 @@
+/* 6a. NASLOVI U POKRETU
+   js/naslovi.js deli naslove na reči. Reči izranjaju iz maske jedna za drugom;
+   reč u kurzivu (.accent) se „izoštri“ kao pod mikroskopom, a potez pera je kratko podvuče.
+   Jedna boja, smiren ritam; ništa od ovoga ne radi uz prefers-reduced-motion. */
+.nsl .w{display:inline-block;overflow:hidden;vertical-align:top;padding-block:.08em .2em;margin-block:-.08em -.2em}
+.nsl .accent .w{padding-inline-end:.08em;margin-inline-end:-.08em}
+.nsl .w__i{display:inline-block;transform:translateY(108%);opacity:0;will-change:transform}
+.nsl .accent .w__i{filter:blur(.12em)}
+.nsl .is-in .w__i{transform:none;opacity:1;filter:none;
+  transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .45s var(--ease-in),filter .9s var(--ease-in);
+  transition-delay:calc(var(--w) * 65ms + 60ms)}
+/* reč u kurzivu kasni malo i izoštrava se sporije */
+.nsl .is-in .accent .w__i{transition-duration:1.1s,.6s,1.3s;transition-delay:calc(var(--w) * 65ms + 220ms)}
+/* potez pera ispod reči u kurzivu: nacrta se sleva, pa se povuče udesno */
+.nsl .accent{position:relative}
+.nsl .accent::after{content:"";position:absolute;inset-inline:0 .1em;bottom:.04em;block-size:max(2px,.055em);background:currentColor;opacity:.6;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.nsl .is-in .accent::after{animation:pero 1.5s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(var(--n) * 65ms + 650ms)}
+@keyframes pero{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}58%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+
+/* hero: oznaka i uvod ulaze posle naslova; pri skrolu naslov blago odlazi (js/naslovi.js) */
+.nsl .hero h1.rise{animation:none}
+.nsl .hero--sub :is(.kicker,.lead){opacity:0;transform:translateY(.75rem)}
+.nsl .hero--sub.is-in .kicker{opacity:1;transform:none;transition:opacity .5s var(--ease-in),transform .7s cubic-bezier(.16,1,.3,1)}
+.nsl .hero--sub.is-in .lead{opacity:1;transform:none;transition:opacity .6s var(--ease-in) .45s,transform .8s cubic-bezier(.16,1,.3,1) .45s}
+
+/* naslovi sekcija: umesto maske preko celog naslova, reči (motion.css) */
+.nsl .rv .sec-head[data-rv] :is(.h2,h2){clip-path:none;transform:none;transition:none}
+/* oznaka „NN / Naziv“ dobija liniju koja se izvuče pre teksta */
+.nsl .sec-head .kicker::before{content:"";display:inline-block;inline-size:1.5rem;block-size:1px;margin-inline-end:.75rem;vertical-align:.3em;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.16,1,.3,1) .1s}
+.nsl .sec-head.in .kicker::before{transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  .nsl .w__i{transform:none!important;opacity:1!important;filter:none!important;transition:none!important}
+  .nsl .accent::after{display:none}
+  .nsl .hero--sub :is(.kicker,.lead){opacity:1;transform:none}
+}

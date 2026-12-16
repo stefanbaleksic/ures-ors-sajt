@@ -558,7 +558,8 @@ content:
             fields:
               - { name: naziv, label: Naziv, type: string, required: true }
               - { name: uloga, label: Uloga, type: string }
-              - { name: logo, label: Logo (kad stigne), type: image, options: { media: slike } }
+              - { name: logo, label: 'Logo (SVG, jednobojan)', type: image, options: { media: slike } }
+              - { name: visina, label: Visina logotipa u pikselima (38 do 56), type: number, description: 'Usklađuje logotipe različitih oblika; širina se računa sama.' }
           - name: rec_dobrodoslice
             label: Reč dobrodošlice
             type: object
@@ -655,6 +656,19 @@ content:
         label: Arhiva
         type: file
         path: sadrzaj/stranice/arhiva.json
+        format: json
+        fields:
+          - *id
+          - *meni
+          - *seo1
+          - *seo2
+          - *seo3
+          - *heroj
+          - *sekcije
+      - name: stranica-pravila
+        label: Pravila sajta (privatnost, kolačići, pristupačnost)
+        type: file
+        path: sadrzaj/stranice/pravila.json
         format: json
         fields:
           - *id

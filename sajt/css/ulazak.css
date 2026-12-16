@@ -3,8 +3,12 @@
    Sve je isključeno uz prefers-reduced-motion. Naslovna ima svoje u css/motion.css. */
 
 /* 7.11 Ulazak sadržaja na podstranicama i animirane trake */
-.rv .bar__t i{transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease-in) .15s}
-.rv .bars.in .bar__t i{transform:none}
+/* stubići kreću jedan za drugim (--i iz js/pages.js), svaki sledeći dok prethodni još usporava */
+.rv .bar{--d:calc(var(--i,0) * 170ms + 120ms)}
+.rv .bar__t i{transform-origin:left;transform:scaleX(0);transition:transform 1.25s cubic-bezier(.16,1,.3,1) var(--d)}
+.rv .bar__l,.rv .bar__v{opacity:0;transition:opacity .6s var(--ease-in) var(--d),transform .9s cubic-bezier(.16,1,.3,1) var(--d)}
+.rv .bar__l{transform:translateX(-.75rem)}.rv .bar__v{transform:translateX(.75rem);transition-delay:calc(var(--d) + 450ms)}
+.rv .bars.in .bar__t i,.rv .bars.in .bar__l,.rv .bars.in .bar__v{transform:none;opacity:1}
 .rows > .row,.pl,.route,.names li{transition:background-color .15s var(--ease)}
 .rows > .row:hover,.pl:hover{background:linear-gradient(90deg,var(--band-soft),transparent 70%)}
 .band--soft .rows > .row:hover{background:linear-gradient(90deg,var(--cds-layer-hover),transparent 70%)}
@@ -14,4 +18,4 @@
   .view.is-entering{animation:viewIn .45s var(--ease-in) both}
   @keyframes viewIn{from{opacity:0;transform:translateY(.75rem)}to{opacity:1;transform:none}}
 }
-@media(prefers-reduced-motion:reduce){.rv .bar__t i{transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.rv .bar__t i,.rv .bar__l,.rv .bar__v{transform:none;opacity:1;transition:none}}
