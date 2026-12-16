@@ -54,6 +54,7 @@
 <link rel="stylesheet" href="css/sponzorstvo.css">
 <link rel="stylesheet" href="css/ulazak.css">
 <link rel="stylesheet" href="css/prelaz.css">
+<link rel="stylesheet" href="css/roll.css">
 <link rel="stylesheet" href="css/utils.css">
 <!-- CSS:kraj -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -144,11 +145,11 @@
 </div>
 </div>
 <aside class="hero__panel rise" data-d="5" aria-label="Odbrojavanje i akreditacija">
-<p class="eyebrow">Do otvaranja, 13. oktobra u 15:00</p>
-<div class="count"><div><b id="cdD">000</b><span>dana</span></div><div><b id="cdH">00</b><span>sati</span></div><div><b id="cdM">00</b><span>minuta</span></div></div>
-<p class="eyebrow">Bodovi, akreditacija Zdravstvenog saveta Srbije</p>
+<p class="cd__top"><span class="cd__live" aria-hidden="true"></span><span>Do otvaranja</span><span class="cd__date">13. oktobar 2027, 15:00</span></p>
+<div class="count" id="cd"><div><b id="cdD">000</b><span>dana</span></div><div><b id="cdH">00</b><span>sati</span></div><div><b id="cdM">00</b><span>minuta</span></div><div aria-hidden="true"><b id="cdS">00</b><span>sekundi</span></div></div>
+<p class="cd__sub">Bodovi <span>akreditacija Zdravstvenog saveta Srbije</span></p>
 <dl class="points"><dt>Predavač</dt><dd>13</dd><dt>Usmeno saopštenje</dt><dd>11</dd><dt>Poster prezentacija</dt><dd>9</dd><dt>Pasivno učešće</dt><dd>8</dd></dl>
-<p class="helper u-mt-075">Evidencioni broj A-1-1412/27</p>
+<p class="cd__foot">Evidencioni broj A-1-1412/27</p>
 </aside>
 </div>
 </section>
@@ -174,12 +175,12 @@
 <p class="kicker" data-rv>01 / O kongresu</p>
 <p class="mission" data-rv>Kongres okuplja reumatologe, lekare drugih specijalnosti i pacijente da zajedno vidimo <b>šta je novo u lečenju</b>, šta od toga <b>važi u praksi</b> i šta je <b>važno onima koji sa bolešću žive</b>.</p>
 <div class="partners" data-rv><p class="partners__label">U saradnji sa</p><ul class="partners__list">
-<li><b>UReS</b><span>Organizator</span></li>
-<li><b>ORS</b><span>Suorganizator</span></li>
-<li><b>Ministarstvo zdravlja</b><span>Pokrovitelj</span></li>
-<li><b>Srpsko lekarsko društvo</b><span>Pokrovitelj</span></li>
-<li><b>Zdravstveni savet Srbije</b><span>Akreditacija</span></li>
-<li><b>Altheon Pharma</b><span>Generalni sponzor</span></li>
+<li><span class="partners__logo"><img src="/img/cms/logo/ures.svg" alt="" width="49" height="56" loading="lazy" decoding="async"></span><b>UReS</b><span>Organizator</span></li>
+<li><span class="partners__logo"><img src="/img/cms/logo/ors.svg" alt="" width="76" height="46" loading="lazy" decoding="async"></span><b>ORS</b><span>Suorganizator</span></li>
+<li><span class="partners__logo"><img src="/img/cms/logo/ministarstvo-zdravlja.svg" alt="" width="136" height="40" loading="lazy" decoding="async"></span><b>Ministarstvo zdravlja</b><span>Pokrovitelj</span></li>
+<li><span class="partners__logo"><img src="/img/cms/logo/sld.svg" alt="" width="52" height="54" loading="lazy" decoding="async"></span><b>Srpsko lekarsko društvo</b><span>Pokrovitelj</span></li>
+<li><span class="partners__logo"><img src="/img/cms/logo/zdravstveni-savet.svg" alt="" width="145" height="40" loading="lazy" decoding="async"></span><b>Zdravstveni savet Srbije</b><span>Akreditacija</span></li>
+<li><span class="partners__logo"><img src="/img/cms/logo/altheon.svg" alt="" width="120" height="38" loading="lazy" decoding="async"></span><b>Altheon Pharma</b><span>Generalni sponzor</span></li>
 </ul></div>
 <div class="welcome u-mt-section">
 <div data-rv><p class="eyebrow" id="dobh">Reč dobrodošlice</p>
@@ -187,13 +188,16 @@
 <div data-rv data-d="1">
 <p class="lead u-measure">Drage koleginice i kolege, dragi prijatelji, i ove jeseni okupljamo se u Vrnjačkoj Banji da zajedno pogledamo šta je novo u lečenju reumatskih bolesti i šta od toga već sutra možemo da primenimo u ambulanti.</p>
 <p class="muted u-mt-1 u-measure">Posebno nam je drago što su uz nas i članovi Udruženja obolelih od reumatskih bolesti Srbije, jer najbolje odluke donosimo zajedno. Četiri dana, pet tematskih celina i večeri u kojima se razgovor nastavlja i posle poslednjeg slajda.</p>
-<div class="welcome__sig"><span class="avatar" aria-hidden="true">GR</span><p><b class="u-strong">Prof. dr Gorica Ristić</b><br><span class="helper">Predsednik organizacionog odbora, Vojnomedicinska akademija, Beograd</span></p></div>
+<div class="welcome__sig"><img class="avatar avatar--photo" src="/img/cms/ljudi/gorica-ristic.jpg" alt="" width="112" height="112" loading="lazy" decoding="async"><p><b class="u-strong">Prof. dr Gorica Ristić</b><br><span class="helper">Predsednik organizacionog odbora, Vojnomedicinska akademija, Beograd</span></p></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="band zone-brand" id="ishodi" aria-labelledby="ishh" data-nav="Ishodi">
+<section class="band zone-brand grad-band" id="ishodi" aria-labelledby="ishh" data-nav="Ishodi">
+<canvas class="hero__art" data-grad="5.2" aria-hidden="true"></canvas>
+<div class="hero__grain" aria-hidden="true"></div>
+<div class="hero__shade" aria-hidden="true"></div>
 <div class="wrap">
 <div class="sec-head" data-rv><div><p class="kicker">02 / Ishodi</p><h2 class="h2" id="ishh">Četiri dana.<br>Šest stvari za <em class="accent">praksu</em>.</h2></div><div class="sec-head__aside"><p class="lead">Šta očekujemo da učesnici ponesu kući i primene već sledeće nedelje u ambulanti.</p></div></div>
 <ol class="outcomes">
@@ -241,6 +245,12 @@
 <div><b class="figure" data-n="12">12</b><span>usmenih saopštenja</span></div>
 <div><b class="figure" data-n="46">46</b><span>poster prezentacija</span></div>
 </div>
+<div class="gal" id="gal" data-rv>
+<div class="gal__head"><h3 class="h3 h3--lg">Sa prethodnih kongresa</h3><div class="gal__nav"><span class="gal__count" id="galCount" aria-hidden="true">01 / 09</span><button type="button" class="gal__btn" id="galPrev" aria-label="Prethodne fotografije"><svg class="ico gal__ico--prev" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" class="gal__btn" id="galNext" aria-label="Sledeće fotografije"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+<ul class="gal__track" id="galTrack" tabindex="0" aria-label="Fotografije sa prethodnih kongresa"><li class="gal__item"><figure><img src="img/galerija/2024-sala.webp" alt="Plenarna sala kongresa UReS/ORS 2024, predavač za govornicom i radno predsedništvo" width="1200" height="800" loading="lazy" decoding="async"><figcaption><span>Zlatibor, 2024</span><span class="gal__n">01 / 09</span></figcaption></figure></li><li class="gal__item"><figure><img src="img/galerija/2024-panel.webp" alt="Radno predsedništvo sesije na kongresu 2024" width="1200" height="800" loading="lazy" decoding="async"><figcaption><span>Zlatibor, 2024</span><span class="gal__n">02 / 09</span></figcaption></figure></li><li class="gal__item"><figure><img src="img/galerija/2024-publika.webp" alt="Učesnici u sali tokom programa za članove ORS-a" width="1200" height="800" loading="lazy" decoding="async"><figcaption><span>Zlatibor, 2024</span><span class="gal__n">03 / 09</span></figcaption></figure></li><li class="gal__item"><figure><img src="img/galerija/2024-predavanje.webp" alt="Predavanje na kongresu 2024" width="1200" height="800" loading="lazy" decoding="async"><figcaption><span>Zlatibor, 2024</span><span class="gal__n">04 / 09</span></figcaption></figure></li><li class="gal__item"><figure><img src="img/galerija/2024-diskusija.webp" alt="Diskusija posle sesije, pet učesnika za stolom" width="1200" height="800" loading="lazy" decoding="async"><figcaption><span>Zlatibor, 2024</span><span class="gal__n">05 / 09</span></figcaption></figure></li><li class="gal__item"><figure><img src="img/galerija/2024-ucesnici.webp" alt="Zajednička fotografija učesnika ispred hotela" width="1200" height="800" loading="lazy" decoding="async"><figcaption><span>Zlatibor, 2024</span><span class="gal__n">06 / 09</span></figcaption></figure></li><li class="gal__item"><figure><img src="img/galerija/2019-nis.webp" alt="Bina kongresa UReS/ORS 2019 u Nišu" width="1200" height="800" loading="lazy" decoding="async"><figcaption><span>Niš, 2019</span><span class="gal__n">07 / 09</span></figcaption></figure></li><li class="gal__item"><figure><img src="img/galerija/2018-otvaranje.webp" alt="Otvaranje kongresa UReS/ORS 2018 u Vrnjačkoj Banji" width="1200" height="800" loading="lazy" decoding="async"><figcaption><span>Vrnjačka Banja, 2018</span><span class="gal__n">08 / 09</span></figcaption></figure></li><li class="gal__item"><figure><img src="img/galerija/2018-sala.webp" alt="Kongresna sala tokom predavanja 2018" width="1200" height="800" loading="lazy" decoding="async"><figcaption><span>Vrnjačka Banja, 2018</span><span class="gal__n">09 / 09</span></figcaption></figure></li></ul>
+<div class="gal__bar" aria-hidden="true"><i id="galBar"></i></div>
+<p class="helper u-mt-075">Fotografije: arhiva ORS-a.</p>
+</div>
 </div>
 </section>
 
@@ -248,18 +258,18 @@
 <div class="wrap">
 <div class="sec-head" data-rv><div><p class="kicker">07 / Kotizacija</p><h2 class="h2" id="ceh">Kotizacija.<br>Niža do <em class="accent">1. jula</em>.</h2></div><div class="sec-head__aside"><p class="lead">Rana prijava važi do 1. jula 2027. Posle toga kotizacija je viša za 20 do 30 €.</p><span class="cds--tag cds--tag--blue cds--tag--md cds--layout--size-md u-m-0"><span class="cds--tag__label">Rana prijava do 1. jula 2027</span></span></div></div>
 <div class="grid grid--3 grid--tiles">
-<div class="cds--tile fee fee--featured" data-rv data-d="0"><h3 class="h3">Specijalisti</h3><p class="helper">Lekari specijalisti i subspecijalisti</p>
+<div class="cds--tile fee fee--featured" data-rv data-d="0"><div class="fee__art fee__art--01" aria-hidden="true"><span class="fee__no">01</span><svg class="fee__ico" width="56" height="56"><use href="#a-steth"/></svg></div><div class="fee__b"><h3 class="h3">Specijalisti</h3><p class="helper">Lekari specijalisti i subspecijalisti</p>
 <p class="fee__price"><b class="figure nowrap">220 €</b><span class="helper nowrap">posle 1. jula 250 €</span></p><p class="helper">Na licu mesta 280 €</p>
 <ul class="fee__list"><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Sva predavanja, sva četiri dana</li><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Kongresni materijal i ID kartica</li><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Kafe pauze i radni ručkovi</li><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Zajednička večera</li><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Sertifikat, do 13 bodova</li></ul>
-<a class="cds--btn cds--btn--primary" href="#reg-forma" data-cat="spec">Registruj se<svg class="ico cds--btn__icon" width="16" height="16"><use href="#i-arrow"/></svg></a></div>
-<div class="cds--tile fee" data-rv data-d="1"><h3 class="h3">Specijalizanti i sestre</h3><p class="helper">Specijalizanti, medicinske sestre, fizioterapeuti</p>
+<a class="cds--btn cds--btn--primary" href="#reg-forma" data-cat="spec">Registruj se<svg class="ico cds--btn__icon" width="16" height="16"><use href="#i-arrow"/></svg></a></div></div>
+<div class="cds--tile fee" data-rv data-d="1"><div class="fee__art fee__art--02" aria-hidden="true"><span class="fee__no">02</span><svg class="fee__ico" width="56" height="56"><use href="#a-cross"/></svg></div><div class="fee__b"><h3 class="h3">Specijalizanti i sestre</h3><p class="helper">Specijalizanti, medicinske sestre, fizioterapeuti</p>
 <p class="fee__price"><b class="figure nowrap">140 €</b><span class="helper nowrap">posle 1. jula 170 €</span></p><p class="helper">Na licu mesta 200 €, uz potvrdu ustanove</p>
 <ul class="fee__list"><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Sva predavanja, sva četiri dana</li><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Kongresni materijal i ID kartica</li><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Kafe pauze i radni ručkovi</li><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Zajednička večera</li><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Sertifikat, do 11 bodova</li></ul>
-<a class="cds--btn cds--btn--tertiary" href="#reg-forma" data-cat="spz">Registruj se<svg class="ico cds--btn__icon" width="16" height="16"><use href="#i-arrow"/></svg></a></div>
-<div class="cds--tile fee" data-rv data-d="2"><h3 class="h3">Studenti</h3><p class="helper">Studenti medicine, uz indeks</p>
+<a class="cds--btn cds--btn--tertiary" href="#reg-forma" data-cat="spz">Registruj se<svg class="ico cds--btn__icon" width="16" height="16"><use href="#i-arrow"/></svg></a></div></div>
+<div class="cds--tile fee" data-rv data-d="2"><div class="fee__art fee__art--03" aria-hidden="true"><span class="fee__no">03</span><svg class="fee__ico" width="56" height="56"><use href="#a-edu"/></svg></div><div class="fee__b"><h3 class="h3">Studenti</h3><p class="helper">Studenti medicine, uz indeks</p>
 <p class="fee__price"><b class="figure nowrap">50 €</b><span class="helper nowrap">posle 1. jula 70 €</span></p><p class="helper">Broj mesta ograničen na 60</p>
 <ul class="fee__list"><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Sva predavanja, sva četiri dana</li><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Kongresni materijal i ID kartica</li><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Kafe pauze i radni ručkovi</li><li class="is-off"><svg class="ico" width="16" height="16"><use href="#i-dash"/></svg>Zajednička večera, doplata 35 €</li><li><svg class="ico" width="16" height="16"><use href="#i-check"/></svg>Potvrda o prisustvu</li></ul>
-<a class="cds--btn cds--btn--tertiary" href="#reg-forma" data-cat="stud">Registruj se<svg class="ico cds--btn__icon" width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+<a class="cds--btn cds--btn--tertiary" href="#reg-forma" data-cat="stud">Registruj se<svg class="ico cds--btn__icon" width="16" height="16"><use href="#i-arrow"/></svg></a></div></div>
 </div>
 <ol class="steps"><li>Izaberite kategoriju ili paket</li><li>Popunite prijavu</li><li>Uplatite, potvrda stiže na e-mail</li></ol><p class="u-mb-1"><a class="go" href="#reg-forma">Prijava korak po korak, sa obračunom PDV-a<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
 <p class="helper">Cene po osobi, plaćanje u dinarima po srednjem kursu NBS na dan uplate. Kotizacija je bez PDV-a, koji se ne iskazuje po članu 35, stav 7 Zakona o PDV-u.</p>
@@ -312,7 +322,10 @@
 </div>
 </section>
 
-<section class="band zone-brand" id="novosti" aria-labelledby="njh">
+<section class="band zone-brand grad-band" id="novosti" aria-labelledby="njh">
+<canvas class="hero__art" data-grad="2.9" aria-hidden="true"></canvas>
+<div class="hero__grain" aria-hidden="true"></div>
+<div class="hero__shade" aria-hidden="true"></div>
 <div class="wrap signup">
 <div data-rv><h2 class="h2" id="njh">Javićemo vam kad <em class="accent">otvorimo prijave</em>.</h2><p class="lead u-mt-1">Jedan e-mail kad se otvore registracija i prijava sažetaka, i podsetnik pred svaki rok. Ništa više.</p></div>
 <form id="nf" novalidate data-rv data-d="1">
@@ -563,15 +576,15 @@
 <div class="wrap">
 <div class="sec-head"><div><p class="kicker">Hoteli</p><h2 class="h2" id="hoh">Tri hotela.<br>Jedna kongresna <em class="accent">cena</em>.</h2></div><div class="sec-head__aside"><p class="lead">Blok soba važi do 1. septembra 2027. Sobe se dodeljuju po redosledu uplate.</p><a class="go" href="#reg-forma">Kongresni paket sa smeštajem<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
 <div class="grid grid--3 grid--tiles" id="hotels"></div>
-<p class="helper u-mt-075">Udaljenosti i cene po noćenju su primer dok hoteli ne potvrde ponudu za 2027.</p>
+<p class="helper u-mt-075">Udaljenosti i cene po noćenju su primer dok hoteli ne potvrde ponudu za 2027. Fotografije su privremene, sa sajtova hotela.</p>
 </div>
 </section>
 <section class="band band--soft" id="mapa" data-nav="Mapa" aria-labelledby="mah">
 <div class="wrap">
 <div class="sec-head"><div><p class="kicker">Mapa</p><h2 class="h2" id="mah">U srcu <em class="accent">Srbije</em>.</h2></div><div class="sec-head__aside"><p class="lead">Udaljenosti su drumom, do centra Vrnjačke Banje.</p><a class="go go--ext" href="https://www.openstreetmap.org/?mlat=43.6213&amp;mlon=20.8944#map=15/43.6213/20.8944" target="_blank" rel="noopener">Otvori u OpenStreetMap<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-ext"/></svg><span class="cds--visually-hidden"> (novi prozor)</span></a></div></div>
 <div class="maps">
-<figure class="map"><svg id="mapSrb" viewBox="0 0 520 560" role="img" aria-labelledby="mapT"><title id="mapT">Shematska mapa centralne Srbije sa putevima do Vrnjačke Banje</title></svg><figcaption class="helper">Shematski prikaz, nije u razmeri.</figcaption></figure>
-<figure class="map"><svg id="mapVb" viewBox="0 0 520 560" role="img" aria-labelledby="mapT2"><title id="mapT2">Shema centra Vrnjačke Banje sa hotelima Zepter, Fontana i Tonanti</title></svg><figcaption class="helper">Centar banje. Položaji hotela su približni.</figcaption></figure>
+<figure class="map"><svg id="mapSrb" viewBox="0 0 520 640" role="img" aria-labelledby="mapT"><title id="mapT">Mapa Srbije sa putevima do Vrnjačke Banje</title></svg><figcaption class="helper">Krugovi označavaju oko 50 i 100 km vazdušnom linijom od Vrnjačke Banje.</figcaption></figure>
+<figure class="map"><svg id="mapVb" viewBox="0 0 520 640" role="img" aria-labelledby="mapT2"><title id="mapT2">Shema centra Vrnjačke Banje sa hotelima Zepter, Fontana i Tonanti</title></svg><figcaption class="helper">Šematski prikaz centra banje. Položaji hotela i vreme hoda su približni.</figcaption></figure>
 </div>
 </div>
 </section>
@@ -631,7 +644,7 @@
 <section class="band band--soft" id="sp-paketi" data-nav="Paketi" aria-labelledby="sp2">
 <div class="wrap">
 <div class="sec-head"><div><p class="kicker">Paketi</p><h2 class="h2" id="sp2">Zlatni, srebrni,<br><em class="accent">bronzani</em>.</h2></div><div class="sec-head__aside"><p class="lead">Zlatni sponzor prvi bira poziciju štanda, zatim srebrni, pa bronzani.</p></div></div>
-<div class="cds--data-table-container table-flush"><div class="cds--data-table-content"><table class="cds--data-table cds--data-table--lg pk" id="pkTable"></table></div></div>
+<div class="pk-wrap"><table class="pk" id="pkTable"></table></div>
 <p class="helper u-mt-075">Cene su primer, bez PDV-a. PDV 20% se obračunava na fakturi.</p>
 </div>
 </section>
@@ -639,7 +652,7 @@
 <div class="wrap">
 <div class="sec-head"><div><p class="kicker">Izložbeni prostor</p><h2 class="h2" id="sp3">Hol hotela <em class="accent">Zepter</em>.</h2></div><div class="sec-head__aside"><p class="lead">Svi učesnici prolaze kroz hol na kafe pauzama i poster sesijama. Izaberite štand na planu.</p></div></div>
 <div class="floor">
-<figure class="map floor__map"><svg id="floorSvg" viewBox="0 0 720 420" aria-labelledby="flT" role="group"><title id="flT">Plan izložbenog prostora u holu hotela Zepter</title></svg>
+<figure class="map floor__map"><svg id="floorSvg" viewBox="0 0 720 430" aria-labelledby="flT" role="group"><title id="flT">Plan izložbenog prostora u holu hotela Zepter</title></svg>
 <figcaption class="legend"><span><i class="sw sw--free"></i>Slobodno</span><span><i class="sw sw--opt"></i>Opcija</span><span><i class="sw sw--res"></i>Rezervisano</span></figcaption></figure>
 <aside class="bill" aria-live="polite" id="boothInfo"><h3 class="bill__h">Izaberite štand</h3><p class="helper">Kliknite ili tabom dođite do štanda na planu da vidite veličinu, cenu i status.</p></aside>
 </div>
@@ -664,6 +677,68 @@
 <p class="signup__ok" id="spOk" aria-live="polite"></p>
 <p class="helper">Prototip: upit se ne šalje nigde.</p>
 </form>
+</div>
+</section>
+</div>
+
+<div class="view" id="v-prav" data-page="pravila" data-title="Pravila sajta" hidden>
+<section class="pg-head hero hero--sub cds--g100 zone-night" aria-labelledby="prv"><div class="hero__grain" aria-hidden="true"></div><div class="hero__shade" aria-hidden="true"></div><div class="wrap">
+<div class="pg-head__top"><div><p class="kicker">Pravila sajta</p><h1 class="display page-title" id="prv">Vaši podaci.<br>I vaša <em class="accent">prava</em>.</h1><p class="lead u-mt-1">Kako sajt kongresa postupa sa ličnim podacima, šta čuva u vašem pregledaču i koliko je pristupačan. Nacrt teksta: pre objave ga potvrđuju UReS, ORS i Mondorama.</p></div></div>
+<dl class="hero-facts"><div><dt>kolačića za praćenje</dt><dd>0</dd></div><div><dt>ciljani nivo po WCAG 2.2</dt><dd>AA</dd></div><div><dt>rok za odgovor na zahtev</dt><dd>30 dana</dd></div></dl></div></section>
+<section class="band" id="privatnost" data-nav="Privatnost" aria-labelledby="pv1">
+<div class="wrap">
+<div class="sec-head"><div><p class="kicker">Privatnost</p><h2 class="h2" id="pv1">Koje podatke <em class="accent">prikupljamo</em>.</h2></div><div class="sec-head__aside"><p class="lead">Samo ono što je potrebno da vas registrujemo, izdamo račun i sertifikat i javimo vam rokove.</p></div></div>
+<div class="legal">
+<div class="legal__row"><h3 class="h3">Rukovalac podacima</h3><p>Udruženje reumatologa Srbije, Resavska 69, Beograd. Registraciju, naplatu i smeštaj u ime Udruženja vodi Mondorama doo, Niš, kao obrađivač.</p></div>
+<div class="legal__row"><h3 class="h3">Podaci iz registracije</h3><p>Ime i prezime, ustanova, zvanje, broj licence za KME bodove, e-mail, telefon i podaci za račun. Osnov je izvršenje ugovora o učešću i zakonska obaveza izdavanja računa.</p></div>
+<div class="legal__row"><h3 class="h3">Podaci iz prijave sažetka</h3><p>Imena i ustanove autora i tekst sažetka. Prihvaćeni sažeci objavljuju se u zborniku i u arhivi kongresa.</p></div>
+<div class="legal__row"><h3 class="h3">Obaveštenja o rokovima</h3><p>E-mail adresu iz prijave na novosti koristimo samo za najavu rokova, na osnovu vašeg pristanka. Odjava je u svakoj poruci.</p></div>
+<div class="legal__row"><h3 class="h3">Koliko dugo čuvamo</h3><p>Podatke o registraciji i računima čuvamo onoliko koliko nalažu propisi o računovodstvu, a ostalo do godinu dana posle kongresa.</p></div>
+<div class="legal__row"><h3 class="h3">Vaša prava</h3><p>Po Zakonu o zaštiti podataka o ličnosti imate pravo na uvid, ispravku, brisanje, ograničenje obrade, prenosivost i prigovor, kao i na pritužbu Povereniku. Pišite na ures@ures.org.rs, odgovaramo u roku od 30 dana.</p></div>
+</div>
+</div>
+</section>
+<section class="band band--soft" id="kolacici" data-nav="Kolačići" aria-labelledby="pv2">
+<div class="wrap">
+<div class="sec-head"><div><p class="kicker">Kolačići</p><h2 class="h2" id="pv2">Bez praćenja.<br>Bez <em class="accent">reklama</em>.</h2></div><div class="sec-head__aside"><p class="lead">Sajt ne koristi analitiku ni kolačiće trećih strana, pa nema ni banera za pristanak.</p></div></div>
+<div class="legal">
+<div class="legal__row"><h3 class="h3">Šta se čuva u vašem pregledaču</h3><p>Vaš lični raspored predavanja, započeta prijava koju niste poslali i izbor svetle ili tamne teme. Ti podaci ostaju na vašem uređaju i ne šalju se nama.</p></div>
+<div class="legal__row"><h3 class="h3">Kako da ih obrišete</h3><p>Brisanjem podataka sajta u podešavanjima pregledača. Raspored i započeta prijava se tada gube.</p></div>
+<div class="legal__row"><h3 class="h3">Spoljni servisi</h3><p>Plaćanje karticom i formular za smeštaj otvaraju se na sajtu Mondorame, gde važe njena pravila o kolačićima.</p></div>
+</div>
+</div>
+</section>
+<section class="band" id="pristupacnost" data-nav="Pristupačnost" aria-labelledby="pv3">
+<div class="wrap">
+<div class="sec-head"><div><p class="kicker">Pristupačnost</p><h2 class="h2" id="pv3">Sajt za sve <em class="accent">učesnike</em>.</h2></div><div class="sec-head__aside"><p class="lead">Kongres okuplja i lekare i pacijente sa reumatskim bolestima, pa je cilj usklađenost sa WCAG 2.2, nivo AA.</p></div></div>
+<div class="legal">
+<div class="legal__row"><h3 class="h3">Šta je urađeno</h3><p>Sve radi tastaturom i sa čitačem ekrana, fokus je uvek vidljiv, kontrast teksta je najmanje 4,5:1, tekst se uvećava do 200% bez gubitka sadržaja, a dugmad i linkovi imaju dovoljno veliku površinu za dodir.</p></div>
+<div class="legal__row"><h3 class="h3">Pokret i animacije</h3><p>Ako je na uređaju uključeno smanjeno kretanje, prelazi između stranica, animirana pozadina i ulazak sadržaja se isključuju.</p></div>
+<div class="legal__row"><h3 class="h3">Poznata ograničenja</h3><p>Program za štampu u PDF-u i mape hotela još nisu u potpunosti pristupačni. Isti sadržaj postoji na stranicama Program i Smeštaj i putovanje.</p></div>
+<div class="legal__row"><h3 class="h3">Prijavite prepreku</h3><p>Ako vam nešto na sajtu nije dostupno, pišite na ures@ures.org.rs. Odgovaramo u roku od pet radnih dana i sadržaj šaljemo u obliku koji vam odgovara.</p></div>
+<div class="legal__row"><h3 class="h3">Pristupačnost na samom kongresu</h3><p>Pitanja o prilazu salama, mestima za sedenje i pratiocu postavite pri registraciji ili Mondorami na office@mondorama.rs.</p></div>
+</div>
+</div>
+</section>
+<section class="band band--soft" id="uslovi" data-nav="Uslovi korišćenja" aria-labelledby="pv4">
+<div class="wrap">
+<div class="sec-head"><div><p class="kicker">Uslovi korišćenja</p><h2 class="h2" id="pv4">Sadržaj za <em class="accent">stručnu javnost</em>.</h2></div></div>
+<div class="legal">
+<div class="legal__row"><h3 class="h3">Medicinski sadržaj</h3><p>Program, sažeci i predavanja namenjeni su zdravstvenim radnicima i nisu zamena za savet lekara. Deo programa za pacijente je posebno označen.</p></div>
+<div class="legal__row"><h3 class="h3">Autorska prava</h3><p>Tekstove i sažetke možete navoditi uz izvor. Prezentacije predavača objavljuju se samo uz njihovu saglasnost.</p></div>
+<div class="legal__row"><h3 class="h3">Sponzori</h3><p>Sadržaj sponzora je jasno označen i odvojen od naučnog programa, u skladu sa propisima o oglašavanju lekova.</p></div>
+<div class="legal__row"><h3 class="h3">Izmene programa</h3><p>Organizator zadržava pravo izmene satnice i predavača. Izmene se objavljuju na stranici Program i u novostima.</p></div>
+</div>
+</div>
+</section>
+<section class="band" id="impresum" data-nav="Impresum" aria-labelledby="pv5">
+<div class="wrap">
+<div class="sec-head"><div><p class="kicker">Impresum</p><h2 class="h2" id="pv5">Ko stoji iza <em class="accent">sajta</em>.</h2></div></div>
+<div class="legal">
+<div class="legal__row"><h3 class="h3">Organizatori</h3><p>Udruženje reumatologa Srbije (UReS) i Udruženje obolelih od reumatskih bolesti Srbije (ORS).</p></div>
+<div class="legal__row"><h3 class="h3">Tehnički organizator</h3><p>Mondorama doo, Niš. Registracija, naplata, smeštaj i izložbeni prostor.</p></div>
+<div class="legal__row"><h3 class="h3">Kontakt za sajt</h3><p>Greške u sadržaju i bezbednosne prijave šaljite na ures@ures.org.rs.</p></div>
+</div>
 </div>
 </section>
 </div>
@@ -723,14 +798,16 @@
 </div>
 </main>
 
-<footer class="footer cds--g100 band" id="kontakt" data-nav="Kontakt" data-nav-en="Contact"><div class="wrap">
+<footer class="footer cds--g100 zone-night band" id="kontakt" data-nav="Kontakt" data-nav-en="Contact"><div class="footer__bg" aria-hidden="true"><canvas class="hero__art" data-grad="7.4" data-grad-reveal></canvas><div class="hero__grain"></div><div class="hero__shade"></div></div><div class="wrap footer__in">
+<div class="footer__top"><p class="footer__when"><span data-en="13–16 October 2027">13–16. oktobar 2027</span><br><span data-en="Vrnjačka Banja, Hotel Zepter">Vrnjačka Banja, hotel Zepter</span></p><button class="footer__up" type="button" id="toTop"><span data-en="Back to top">Nazad na vrh</span><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
 <div class="footer__grid">
-<div><p class="footer__brand">UReS/ORS 2027</p><p class="u-mt-075"><span data-en="13–16 October 2027">13–16. oktobar 2027</span><br><span data-en="Vrnjačka Banja, Hotel Zepter">Vrnjačka Banja, hotel Zepter</span></p><ul class="footer__map"><li><a href="#program">Program</a></li><li><a href="#registracija">Registracija i sažeci</a></li><li><a href="#predavaci">Predavači</a></li><li><a href="#smestaj">Smeštaj i putovanje</a></li><li><a href="#sponzorstvo">Za sponzore</a></li><li><a href="#arhiva">Arhiva</a></li><li><a href="#en" lang="en">English</a></li></ul></div>
+<div><h3 data-en="Congress">Kongres</h3><ul class="footer__map"><li><a href="#program">Program</a></li><li><a href="#predavaci">Predavači</a></li><li><a href="#rokovi">Važni rokovi</a></li><li><a href="#novosti-lista">Novosti</a></li><li><a href="#arhiva">Arhiva</a></li><li><a href="#sponzorstvo">Za sponzore</a></li></ul></div>
+<div><h3 data-en="For participants">Za učesnike</h3><ul class="footer__map"><li><a href="#registracija">Registracija</a></li><li><a href="#cene">Kotizacija</a></li><li><a href="#sazeci">Prijava sažetka</a></li><li><a href="#reg-status">Status prijave</a></li><li><a href="#raspored">Moj raspored</a></li><li><a href="#smestaj">Smeštaj i putovanje</a></li><li><a href="#faq">Česta pitanja</a></li><li><a href="#en" lang="en">English</a></li></ul></div>
 <div><h3 data-en="Scientific programme">Naučni program</h3><address>Udruženje reumatologa Srbije<br>Resavska 69, Beograd<br>ures@ures.org.rs</address><a class="go go--ext footer__link" href="https://ures.org.rs/" target="_blank" rel="noopener">ures.org.rs<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-ext"/></svg><span class="cds--visually-hidden"> (otvara se u novom prozoru)</span></a></div>
 <div><h3 data-en="Registration and accommodation">Registracija i smeštaj</h3><address>Mondorama doo, Niš<br>office@mondorama.rs<br>+381 18 257 109</address><a class="go go--ext footer__link" href="https://mondorama.rs/" target="_blank" rel="noopener">mondorama.rs<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-ext"/></svg><span class="cds--visually-hidden"> (otvara se u novom prozoru)</span></a></div>
 <div><h3 data-en="Patients and ORS">Pacijenti i ORS</h3><address>Udruženje obolelih od reumatskih bolesti Srbije<br>udruzenje@ors.rs</address><a class="go go--ext footer__link" href="https://ors.rs/" target="_blank" rel="noopener">ors.rs<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-ext"/></svg><span class="cds--visually-hidden"> (otvara se u novom prozoru)</span></a></div>
 </div>
-<div class="footer__note"><div class="cds--inline-notification cds--inline-notification--info" role="status"><div class="cds--inline-notification__details"><svg class="ico cds--inline-notification__icon" width="20" height="20"><use href="#i-info"/></svg><div class="cds--inline-notification__text-wrapper"><div class="cds--inline-notification__title">Prototip</div><div class="cds--inline-notification__subtitle">Teme, predavači i satnica preuzeti su iz 2026. Datumi, cene, brojke, sponzori i novosti za 2027. su izmišljeni primer dok ne stignu pravi podaci.</div></div></div></div></div>
+<div class="footer__legal"><p class="footer__copy">© 2027 Udruženje reumatologa Srbije i Udruženje obolelih od reumatskih bolesti Srbije</p><ul class="footer__legal-list"><li><a href="#privatnost" data-en="Privacy">Privatnost</a></li><li><a href="#kolacici" data-en="Cookies">Kolačići</a></li><li><a href="#pristupacnost" data-en="Accessibility">Pristupačnost</a></li><li><a href="#uslovi" data-en="Terms of use">Uslovi korišćenja</a></li><li><a href="#impresum" data-en="Imprint">Impresum</a></li></ul></div>
 </div></footer>
 
 <script src="js/data.js"></script>
@@ -741,6 +818,8 @@
 <script src="js/raspored.js"></script>
 <script src="js/naslovi.js"></script>
 <script src="js/prelaz.js"></script>
+<script src="js/galerija.js"></script>
 <script src="js/shell.js"></script>
+<script src="js/roll.js"></script>
 </body>
 </html>

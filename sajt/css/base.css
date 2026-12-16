@@ -22,7 +22,8 @@ p{margin:0}
 .band{padding-block:clamp(3rem,6vw,5.5rem);background:var(--cds-background);color:var(--cds-text-primary)}
 .band--soft{background:var(--band-soft)}
 .band--tight{padding-block:clamp(2rem,4vw,3rem)}
-.band + .band:not(.band--soft):not(.zone-brand):not(.cds--g100){padding-top:0}
+/* razmak se spaja samo kad su oba susedna pojasa bela; posle sivog ili obojenog pojasa naslov uvek ima pun razmak od vrha */
+.band:not(.band--soft):not(.zone-brand):not(.cds--g100) + .band:not(.band--soft):not(.zone-brand):not(.cds--g100){padding-top:0}
 
 /* zaglavlje sekcije: naslov levo, uvod i link desno, poravnati na dno */
 .sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.25rem 4rem;align-items:end;margin-bottom:2.5rem}

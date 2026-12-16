@@ -1,0 +1,9 @@
+/* 19. ROLL: tekst dugmadi i linkova se odmota slovo po slovo (js/roll.js) */
+.roll__w{display:inline-block;white-space:nowrap;clip-path:inset(0 -.15em)}
+.roll__c{display:inline-block;position:relative;transition:transform .55s cubic-bezier(.7,0,.2,1) var(--ri,0ms)}
+.roll__c::after{content:attr(data-c);position:absolute;inset-inline-start:0;top:100%}
+.roll:hover .roll__c,.roll:focus-visible .roll__c{transform:translateY(-100%)}
+.go.roll:hover{text-decoration:none}
+@media(prefers-reduced-motion:reduce){.roll__c{transition:none}.roll:hover .roll__c,.roll:focus-visible .roll__c{transform:none}}
+/* pravila tipa „.nešto span“ ne smeju da menjaju omotače slova */
+.roll .roll__t,.roll .roll__w,.roll .roll__c{margin:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit}

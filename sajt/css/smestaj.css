@@ -1,7 +1,12 @@
 /* 12. SMEŠTAJ I PUTOVANJE: hoteli, mapa (SVG), rute */
 
 /* 7.6 Smeštaj, mape, putovanje */
-.hotel{padding:1.5rem;height:100%}
+.hotel{padding:0;height:100%;display:flex;flex-direction:column}
+.hotel__b{padding:1.5rem}
+.hotel__img{margin:0;aspect-ratio:3 / 2;overflow:hidden;background:var(--cds-layer-accent)}
+.hotel__img img{display:block;inline-size:100%;block-size:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.hotel:hover .hotel__img img{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){.hotel:hover .hotel__img img{transform:none}}
 .hotel .h3{margin:.25rem 0 .5rem}
 .hotel > p:not(.helper){color:var(--cds-text-secondary)}
 .hotel__dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:1.25rem 0 0;font-size:.875rem}
@@ -9,30 +14,69 @@
 .hotel__dl dd{font-weight:600;text-align:end}
 .maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
 @media(max-width:52rem){.maps{grid-template-columns:minmax(0,1fr)}}
-.map{margin:0;background:var(--cds-layer);border:1px solid var(--cds-border-subtle);padding:1rem}
+.map{margin:0;background:var(--cds-background);border:1px solid var(--cds-border-subtle);padding:0;overflow:hidden}
 .map svg{display:block;inline-size:100%;block-size:auto}
-.map figcaption{margin-top:.5rem}
-.m-road{stroke:var(--cds-border-strong);stroke-width:3;stroke-linecap:round}
-.m-city circle{fill:var(--cds-background);stroke:var(--cds-text-primary);stroke-width:2}
-.m-city text,.m-vb text,.m-air text,.m-hotel text,.m-stop text,.m-lbl,.m-walk text{font:500 18px var(--font-text);fill:var(--cds-text-primary)}
-.m-city .m-km{font-size:15px;fill:var(--cds-text-secondary)}
-.m-vb circle:first-child{fill:var(--brand);opacity:.18}
-.m-vb circle:nth-child(2){fill:var(--cds-link-primary)}
-.m-vb text{font:600 24px var(--font-display);fill:var(--cds-link-primary)}
+.map figcaption{margin:0;padding:.75rem 1rem;border-top:1px solid var(--cds-border-subtle)}
+.floor__map{padding:1rem}.floor__map figcaption{padding:.75rem 0 0;border:0}
+/* mapa Srbije */
+.m-land{fill:color-mix(in srgb,var(--cds-interactive) 6%,var(--cds-background))}
+.m-tex{fill:url(#mDots)}.m-dot{fill:color-mix(in srgb,var(--cds-interactive) 28%,transparent)}
+.m-border{fill:none;stroke:color-mix(in srgb,var(--cds-interactive) 45%,var(--cds-background));stroke-width:1.25;stroke-linejoin:round}
+.m-ring{fill:none;stroke:var(--cds-interactive);stroke-width:1;stroke-dasharray:2 5;opacity:.45}
+.m-road{fill:none;stroke:var(--cds-text-secondary);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.m-road--kor{stroke:var(--cds-interactive);stroke-width:3}
+.m-city circle{fill:var(--cds-background);stroke:var(--cds-text-primary);stroke-width:1.75}
+.m-city text,.m-vb text,.m-air text,.m-hotel text,.m-stop text,.m-lbl,.m-time text,.m-scale text,.m-north text{font:500 14px var(--font-text);fill:var(--cds-text-primary)}
+.m-city text,.m-vb text,.m-hotel text,.m-stop text{paint-order:stroke;stroke:var(--cds-background);stroke-width:4px;stroke-linejoin:round}
+.m-city .m-km{font-size:12px;font-weight:400;fill:var(--cds-text-secondary)}
+.m-vb__halo{fill:var(--cds-interactive);opacity:.16}
+.m-vb__pulse{fill:none;stroke:var(--cds-interactive);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.m-vb__dot{fill:var(--cds-interactive);stroke:var(--cds-background);stroke-width:2}
+.m-vb__lead{stroke:var(--cds-interactive);stroke-width:1}
+.m-vb text{font:500 22px var(--font-display);letter-spacing:-.01em;fill:var(--cds-link-primary)}
 .m-air rect{fill:var(--cds-text-primary)}
 .m-air use{fill:var(--cds-background)}
-.m-air text{font-size:14px;font-weight:600;fill:var(--cds-text-secondary)}
-.m-park{fill:#3ab89a;opacity:.18}
-.m-river{fill:none;stroke:#4589ff;stroke-width:6;opacity:.55;stroke-linecap:round}
-.m-street{fill:none;stroke:var(--cds-border-subtle);stroke-width:10;stroke-linecap:round}
-.m-lbl--soft{fill:var(--cds-text-secondary);font-style:italic}
-.m-hotel circle{fill:var(--cds-background);stroke:var(--cds-link-primary);stroke-width:4}
-.m-hotel.is-main circle{fill:var(--cds-link-primary)}
-.m-hotel.is-main text{font-weight:600;fill:var(--cds-link-primary)}
-.m-stop rect{fill:var(--cds-text-secondary)}
-.m-stop text{font-size:13px;fill:var(--cds-text-secondary)}
-.m-walk line{stroke:var(--cds-link-primary);stroke-width:2;stroke-dasharray:6 6}
-.m-walk text{font-size:13px;fill:var(--cds-link-primary)}
+.m-air text{font-size:11px;font-weight:600;letter-spacing:.08em;fill:var(--cds-text-secondary)}
+.m-scale path{fill:none;stroke:var(--cds-text-secondary);stroke-width:1}
+.m-scale text{font-size:11px;fill:var(--cds-text-secondary)}
+/* centar banje */
+.m-ground{fill:color-mix(in srgb,var(--cds-text-primary) 5%,var(--cds-background))}
+.m-park{fill:color-mix(in srgb,#3ab89a 22%,var(--cds-background))}
+.m-parktex{fill:url(#mTrees)}.m-tree{fill:color-mix(in srgb,#3ab89a 55%,var(--cds-background))}
+.m-street path{fill:none;stroke:var(--cds-background);stroke-width:13;stroke-linecap:round}
+.m-street .m-street--s{stroke-width:7}
+.m-river{fill:none;stroke:color-mix(in srgb,var(--cds-interactive) 38%,var(--cds-background));stroke-width:7;stroke-linecap:round}
+.m-prom{fill:none;stroke:var(--cds-text-secondary);stroke-width:1.5;stroke-dasharray:1 6;stroke-linecap:round}
+.m-lbl--soft{fill:color-mix(in srgb,#0f6b57 80%,var(--cds-text-primary));font:italic 500 15px var(--font-display)}
+.m-lbl--water{fill:var(--cds-link-primary);font:italic 500 14px var(--font-display)}
+.m-walk{fill:none;stroke:var(--cds-interactive);stroke-width:2.5;stroke-dasharray:.012 .02;stroke-linecap:round}
+.m-time rect{fill:var(--cds-interactive)}
+.m-time text{font-size:11px;font-weight:600;fill:#fff}
+.m-hotel path{fill:var(--cds-background);stroke:var(--cds-interactive);stroke-width:2.5}
+.m-hotel circle{fill:var(--cds-interactive)}
+.m-hotel text{font:500 17px var(--font-display)}
+.m-hotel.is-main path{fill:var(--cds-interactive)}
+.m-hotel.is-main circle{fill:#fff}
+.m-hotel.is-main text{font-size:20px;fill:var(--cds-link-primary)}
+.m-hotel.is-main .m-sub,.m-hotel .m-sub{font:400 12px var(--font-text);fill:var(--cds-text-secondary)}
+.m-stop rect{fill:var(--cds-text-primary)}
+.m-stop use{fill:var(--cds-background)}
+.m-stop text{font-size:12px;fill:var(--cds-text-secondary)}
+.m-north circle{fill:var(--cds-background);stroke:var(--cds-border-strong)}
+.m-north path{fill:var(--cds-text-primary)}
+.m-north text{font-size:10px;font-weight:600;fill:var(--cds-text-secondary)}
+/* ulazak: putevi se iscrtaju, gradovi se pojave redom, banja blago pulsira */
+@media(prefers-reduced-motion:no-preference){
+  .rv .maps .m-road{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.65,0,.35,1) calc(var(--d,0) * 140ms + 200ms)}
+  .rv .maps .m-road--kor{transition-delay:1s}
+  .rv .maps.in .m-road{stroke-dashoffset:0}
+  .rv .maps :is(.m-city,.m-air,.m-hotel,.m-stop,.m-time){opacity:0;transition:opacity .5s var(--ease-in) calc(var(--d,0) * 90ms + 500ms)}
+  .rv .maps.in :is(.m-city,.m-air,.m-hotel,.m-stop,.m-time){opacity:1}
+  .rv .maps .m-vb{opacity:0;transition:opacity .6s var(--ease-in) 1.3s}
+  .rv .maps.in .m-vb{opacity:1}
+  .maps.in .m-vb__pulse{animation:mPulse 3.2s cubic-bezier(.16,1,.3,1) 2s infinite}
+  @keyframes mPulse{0%{opacity:.7;transform:scale(1)}70%,100%{opacity:0;transform:scale(3.4)}}
+}
 .routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem}
 .route{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:1.25rem;padding:1.5rem 0;border-top:1px solid var(--cds-border-subtle)}
 .route svg{fill:var(--cds-link-primary)}

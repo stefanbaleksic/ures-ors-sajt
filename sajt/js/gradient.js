@@ -33,13 +33,14 @@ void main(){
   col=mix(col,teal,.62*smoothstep(.6,.86,c)*smoothstep(.15,.95,uv.x));
   gl_FragColor=vec4(col,1.);
 }`;
-const canvas=document.getElementById('gradient');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const save=navigator.connection&&navigator.connection.saveData;
 const small=matchMedia('(max-width: 42rem)').matches;
 /* položaj svake stranice u polju boja, pa svaki hero izgleda malo drugačije */
-const OFF={pocetna:0,program:1.7,registracija:3.9,predavaci:6.4,smestaj:8.8,arhiva:11.3,sponzorstvo:13.6,en:16.1};
-let gl=null,U={};
+const OFF={pocetna:0,program:1.7,registracija:3.9,predavaci:6.4,smestaj:8.8,arhiva:11.3,sponzorstvo:13.6,en:16.1,pravila:18.4};
+/* follow: platno prati hero aktivne stranice; inače stoji u svom pojasu (canvas[data-grad] = položaj u polju) */
+function mount(canvas,follow){
+let gl=null;const U={};
 function init(){
   try{
     gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
@@ -54,9 +55,9 @@ function init(){
     return true;
   }catch(e){console.warn('Gradijent nije pokrenut, ostaje statičan preliv.',e);gl=null;return false}
 }
-if(canvas&&!calm&&!save&&init()){
+if(init()){
   const SCALE=small?.25:.33;            /* udeo CSS piksela koji se stvarno crta */
-  let host=canvas.parentElement,visible=false,raf=0,last=0,time=0,base=0,off=0,tw=0,lost=false;
+  let host=canvas.parentElement,visible=false,raf=0,last=0,time=0,base=follow?0:+canvas.dataset.grad||0,off=base,tw=0,lost=false;
   function size(){
     const r=host.getBoundingClientRect(),w=Math.max(2,Math.round(r.width*SCALE)),h=Math.max(2,Math.round(r.height*SCALE));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
@@ -73,13 +74,18 @@ if(canvas&&!calm&&!save&&init()){
   /* posle prelaza gradijent „teče“ od položaja prethodne stranice do položaja nove */
   const flow=()=>{cancelAnimationFrame(tw);const from=base+Math.max(-1.2,Math.min(1.2,off-base)),t0=performance.now(),d=1800;
     const step=t=>{const p=Math.min(1,(t-t0)/d);off=from+(base-from)*(1-Math.pow(1-p,3));if(p<1)tw=requestAnimationFrame(step)};tw=requestAnimationFrame(step)};
-  const io=new IntersectionObserver(es=>{for(const e of es)if(e.target===host){visible=e.isIntersecting;visible?play():pause()}});
+  /* futer koji se otkriva uvek je „na ekranu“ (ispod sadržaja), pa se gleda da li je sadržaj već otklizao */
+  const rev='gradReveal' in canvas.dataset,mainEl=document.getElementById('main');
+  const seen=()=>{const r=host.getBoundingClientRect();return r.height>0&&r.top<innerHeight&&r.bottom>0&&(!document.documentElement.classList.contains('reveal')||mainEl.getBoundingClientRect().bottom<innerHeight)};
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.target===host){visible=rev?seen():e.isIntersecting;visible?play():pause()}});
   io.observe(host);
+  if(!follow&&window.ResizeObserver)new ResizeObserver(()=>{if(visible)size()}).observe(host);
+  if(rev)addEventListener('scroll',()=>{const v=seen();if(v!==visible){visible=v;v?play():pause()}},{passive:true});
   document.addEventListener('visibilitychange',()=>document.hidden?pause():play());
   addEventListener('resize',()=>{if(visible)size()});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;pause();canvas.classList.remove('is-live')});
   canvas.addEventListener('webglcontextrestored',()=>{lost=!init();play()});
-  document.addEventListener('view',e=>{
+  if(follow)document.addEventListener('view',e=>{
     const h=document.querySelector('.view:not([hidden]) .hero');
     if(!h)return;
     base=OFF[e.detail]||0;flow();
@@ -87,5 +93,12 @@ if(canvas&&!calm&&!save&&init()){
     visible=h.getBoundingClientRect().bottom>0;
     pause();play();
   });
+  /* pojas van hera: njegova stranica može biti skrivena, pa se vidljivost proverava i pri promeni stranice */
+  else document.addEventListener('view',()=>requestAnimationFrame(()=>{const r=host.getBoundingClientRect();visible=rev?seen():r.height>0&&r.top<innerHeight&&r.bottom>0;pause();play()}));
+}
+}
+if(!calm&&!save){
+  const main=document.getElementById('gradient');if(main)mount(main,true);
+  for(const c of document.querySelectorAll('canvas[data-grad]'))mount(c,false);
 }
 }

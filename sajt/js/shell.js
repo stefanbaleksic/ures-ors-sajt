@@ -6,7 +6,7 @@
 const $=id=>document.getElementById(id);
 const views=[...document.querySelectorAll('.view')];
 const byPage=Object.fromEntries(views.map(v=>[v.dataset.page,v]));
-const foot=$('kontakt');
+const foot=$('kontakt'),mainEl=$('main');
 let cur=null,secs=[];
 
 /* jezik: elementi sa data-en menjaju tekst, data-en-label menja aria-label */
@@ -82,11 +82,14 @@ function show(v){
 const top0=()=>window.scrollTo({top:0,behavior:'instant'});
 /* gladak skrol do sekcije na istoj stranici: trajanje raste sa razdaljinom, staje čim korisnik sam skroluje */
 let gl8=0;
+const jump=el=>el===foot?window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}):el.scrollIntoView({behavior:'instant'});
 function glide(el){
   cancelAnimationFrame(gl8);
-  if(calmM.matches){el.scrollIntoView({behavior:'instant'});return}
+  if(calmM.matches){jump(el);return}
   const pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
-  const from=scrollY,to=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,el.getBoundingClientRect().top+from-pad));
+  const max=document.documentElement.scrollHeight-innerHeight;
+  /* futer koji se otkriva stoji zalepljen za dno ekrana, pa je njegov cilj kraj stranice */
+  const from=scrollY,to=el===foot?max:el===document.body?0:Math.max(0,Math.min(max,el.getBoundingClientRect().top+from-pad));
   const d=to-from;if(Math.abs(d)<2)return;
   const ms=Math.min(1300,480+Math.abs(d)*.22),b=performance.now();
   const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
@@ -106,7 +109,7 @@ function resolve(h){
   if(/^program-\d$/.test(h))return [byPage.program,()=>{K.showDay(+h.slice(8));top0()}];
   if(/^moj(-s\d+)+$/.test(h))return [byPage.program,()=>{window.RS&&RS.shared(h.split('-').slice(1));top0()}];
   const el=$(h);
-  if(el)return [el.closest('.view')||cur,()=>{if(el.classList.contains('cds--accordion__item'))K.openAcc(el,true);const same=(el.closest('.view')||cur)===cur&&!!cur;requestAnimationFrame(()=>same?glide(el):el.scrollIntoView({behavior:'instant'}))}];
+  if(el)return [el.closest('.view')||cur,()=>{if(el.classList.contains('cds--accordion__item'))K.openAcc(el,true);const same=(el.closest('.view')||cur)===cur&&!!cur;requestAnimationFrame(()=>same?glide(el):jump(el))}];
   return [byPage.pocetna,top0];
 }
 
@@ -152,7 +155,7 @@ function spy(){
   const line=$('secnav').getBoundingClientRect().bottom+innerHeight*.2;
   const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
   let act=null;
-  for(const s of secs)if(s.getBoundingClientRect().top<=line)act=s;
+  for(const s of secs)if((s===foot?mainEl.getBoundingClientRect().bottom:s.getBoundingClientRect().top)<=line)act=s;
   if(end)act=secs[secs.length-1];
   if(act===last)return;last=act;
   for(const a of bar.querySelectorAll('a')){
@@ -181,6 +184,21 @@ if(document.documentElement.classList.contains('rv')&&'IntersectionObserver' in 
   const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
   els.forEach((e,i)=>{e.setAttribute('data-rv','');const sib=[...e.parentElement.children].indexOf(e);e.style.setProperty('--i',sib%4);io.observe(e)});
   document.addEventListener('view',()=>setTimeout(()=>{for(const e of els)if(!e.classList.contains('in')&&e.getBoundingClientRect().top<innerHeight&&e.offsetParent)e.classList.add('in')},700));
+}
+/* futer koji se otkriva: samo kad ceo staje na ekran; --fp (0→1) je udeo otkrivenog futera */
+{
+  const root=document.documentElement,mark=$('footMark');
+  if(mark){let k=0;const wrap=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const f=document.createDocumentFragment();for(const ch of c.textContent){if(ch===' '){f.append(' ');continue}const sp=document.createElement('span');sp.textContent=ch;sp.style.setProperty('--k',k++);f.append(sp)}c.replaceWith(f)}else wrap(c)}};wrap(mark)}
+  let on=false,t=0;
+  const prog=()=>{t=0;if(!on)return;const h=foot.offsetHeight,p=Math.max(0,Math.min(1,(innerHeight-mainEl.getBoundingClientRect().bottom)/h));foot.style.setProperty('--fp',p.toFixed(3))};
+  const fit=()=>{const lb=cur&&cur.lastElementChild,join=!!lb&&lb.classList.contains('grad-band');
+    root.classList.toggle('foot-join',join);if(join)foot.style.setProperty('--up',lb.offsetHeight+'px');else foot.style.removeProperty('--up');
+    const ok=!join&&foot.offsetHeight<=innerHeight;if(ok!==on){on=ok;root.classList.toggle('reveal',on);if(!on)foot.style.removeProperty('--fp')}prog()};
+  addEventListener('scroll',()=>{if(on&&!t)t=requestAnimationFrame(prog)},{passive:true});
+  addEventListener('resize',fit);document.addEventListener('view',()=>requestAnimationFrame(fit));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  fit();
+  const up=$('toTop');if(up)up.addEventListener('click',()=>glide(document.body));
 }
 window.addEventListener('hashchange',route);
 route();

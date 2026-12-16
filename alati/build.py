@@ -256,7 +256,7 @@ def za_seo(S: dict, nacrt: bool = False):
            'kategorije': [{'id': c['id'], 'naziv': c['naziv'], 'naziv_en': c.get('naziv_en') or c['naziv'],
                            'cene': {'rana': c.get('rana'), 'redovna': c.get('redovna'), 'na_licu_mesta': c.get('na_licu_mesta')}}
                           for c in kt.get('kategorije', [])]}
-    redosled = ['pocetna', 'program', 'registracija', 'predavaci', 'smestaj', 'arhiva', 'sponzorstvo', 'en']
+    redosled = ['pocetna', 'program', 'registracija', 'predavaci', 'smestaj', 'arhiva', 'pravila', 'sponzorstvo', 'en']
     sve = []
     for pid in sorted(S['stranice'], key=lambda x: redosled.index(x) if x in redosled else 99):
         st = S['stranice'][pid]
@@ -325,16 +325,18 @@ def heroj_pocetne(soup, S):
     mesto = k['mesto']
     soup.select_one('.hero__when').string = f'{k["datum_tekst"]} · {mesto["grad"]}, {mesto["naziv"][:1].lower() + mesto["naziv"][1:]}'
     panel = soup.select_one('.hero__panel')
-    ey = panel.select('.eyebrow')
-    ey[0].string = f'Do otvaranja, {dan_mesec(datum(k["datum_od"]), "gen")} u {k["vreme_od"]}'
     ak = k.get('akreditacija', {})
-    if len(ey) > 1:
-        ey[1].string = f'Bodovi, akreditacija {ak.get("ustanova", "")}'.strip()
-        ey[1].string = ey[1].string.replace('akreditacija Zdravstveni savet Srbije', 'akreditacija Zdravstvenog saveta Srbije')
+    # brojač: „Do otvaranja“ + datum i sat otvaranja
+    cd = panel.select_one('.cd__date')
+    if cd:
+        cd.string = f'{pun_datum(datum(k["datum_od"]), "nom")}, {k["vreme_od"]}'
+    sub = panel.select_one('.cd__sub span')
+    if sub and ak.get('ustanova'):
+        sub.string = f'akreditacija {ak["ustanova"]}'.replace('akreditacija Zdravstveni savet Srbije', 'akreditacija Zdravstvenog saveta Srbije')
     zameni_sadrzaj(panel.select_one('dl.points'), ''.join(f'<dt>{e(b["uloga"])}</dt><dd>{e(b["bodovi"])}</dd>' for b in ak.get('bodovi', [])))
-    pomoc = panel.select('p.helper')
-    if pomoc:
-        pomoc[-1].string = f'Evidencioni broj {ak.get("evidencioni_broj", "")}'
+    foot = panel.select_one('.cd__foot')
+    if foot:
+        foot.string = f'Evidencioni broj {ak.get("evidencioni_broj", "")}'
 
 
 @deo('rokovi na početnoj')
@@ -410,12 +412,28 @@ def naslovi(soup, S):
                 if s.get('link'): go['href'] = s['link']
 
 
+def logo_html(x: dict) -> str:
+    """Logo u traci „U saradnji sa“: visina iz CMS-a, širina iz viewBox-a SVG-a (bez razvlačenja)."""
+    if not x.get('logo'):
+        return ''
+    vis = int(x.get('visina') or 44)
+    sir = vis
+    f = KOREN / 'sajt' / x['logo'].lstrip('/')
+    if f.suffix == '.svg' and f.exists():
+        m = re.search(r'viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', f.read_text(encoding='utf-8'))
+        if m: sir = round(vis * float(m.group(1)) / float(m.group(2)))
+    elif not f.exists():
+        UPOZORENJA.append(f'stranice/pocetna.json: logo {x["logo"]} ne postoji')
+    return (f'<span class="partners__logo"><img src="{e(x["logo"])}" width="{sir}" height="{vis}" alt="" '
+            f'loading="lazy" decoding="async"></span>')
+
+
 @deo('O kongresu')
 def o_kongresu(soup, S):
     p = S['stranice']['pocetna']
     zameni_sadrzaj(soup.select_one('#dobrodoslica .mission'), oznake(p['misija'], 'b', ''))
     zameni_sadrzaj(soup.select_one('#dobrodoslica .partners__list'),
-                   ''.join(f'<li><b>{e(x["naziv"])}</b><span>{e(x.get("uloga"))}</span></li>' for x in p.get('u_saradnji_sa', [])))
+                   ''.join(f'<li>{logo_html(x)}<b>{e(x["naziv"])}</b><span>{e(x.get("uloga"))}</span></li>' for x in p.get('u_saradnji_sa', [])))
     r = p['rec_dobrodoslice']
     soup.select_one('.welcome__quote').string = f'„{r["citat"]}“'
     kol = soup.select_one('.welcome__sig').parent
@@ -426,7 +444,9 @@ def o_kongresu(soup, S):
         nov = BeautifulSoup(f'<p class="{"lead u-measure" if i == 0 else "muted u-mt-1 u-measure"}">{e(pas)}</p>', 'html.parser').p
         sig.insert_before(nov)
     inicijali = ''.join(w[0] for w in r['ime'].split()[-2:]).upper()
-    zameni_sadrzaj(sig, f'<span class="avatar" aria-hidden="true">{e(inicijali)}</span><p><b class="u-strong">{e(r["ime"])}</b><br><span class="helper">{e(r.get("uloga"))}</span></p>')
+    lik = (f'<img class="avatar avatar--photo" src="{e(r["fotografija"])}" width="112" height="112" alt="" loading="lazy" decoding="async">'
+           if r.get('fotografija') else f'<span class="avatar" aria-hidden="true">{e(inicijali)}</span>')
+    zameni_sadrzaj(sig, f'{lik}<p><b class="u-strong">{e(r["ime"])}</b><br><span class="helper">{e(r.get("uloga"))}</span></p>')
 
 
 @deo('ishodi i brojke')
@@ -447,6 +467,7 @@ def kotizacija(soup, S):
     rana = datum(kt['rana_do'])
     posle = f'posle {dan_mesec(rana, "gen")}'
     mreza = soup.select_one('#cene .grid')
+    ikone = [u['href'].lstrip('#') for u in mreza.select('.fee__ico use')] or ['a-steth']
     kartice = []
     for i, c in enumerate(x for x in kt['kategorije'] if x.get('na_pocetnoj')):
         lice = f'Na licu mesta {eur(c["na_licu_mesta"])}' if c.get('na_licu_mesta') else c.get('napomena_na_pocetnoj', '')
@@ -455,12 +476,14 @@ def kotizacija(soup, S):
             f'<li class="is-off">{IKONA.format("dash")}{e(s)}</li>' if 'doplata' in s.lower() else f'<li>{IKONA.format("check")}{e(s)}</li>'
             for s in c.get('ukljuceno', []))
         kartice.append(
-            f'<div class="cds--tile fee{" fee--featured" if i == 0 else ""}" data-rv data-d="{i}"><h3 class="h3">{e(c.get("naziv_na_pocetnoj") or c["naziv"])}</h3>'
+            f'<div class="cds--tile fee{" fee--featured" if i == 0 else ""}" data-rv data-d="{i}">'
+            f'<div class="fee__art fee__art--{i + 1:02d}" aria-hidden="true"><span class="fee__no">{i + 1:02d}</span>'
+            f'<svg class="fee__ico" width="56" height="56"><use href="#{ikone[i % len(ikone)]}"/></svg></div><div class="fee__b"><h3 class="h3">{e(c.get("naziv_na_pocetnoj") or c["naziv"])}</h3>'
             f'<p class="helper">{e(c.get("opis_na_pocetnoj") or c.get("opis"))}</p>\n<p class="fee__price"><b class="figure nowrap">{eur(c["rana"])}</b>'
             + (f'<span class="helper nowrap">{posle} {eur(c["redovna"])}</span>' if c.get('redovna') else '') + '</p>'
             + (f'<p class="helper">{e(lice)}</p>' if lice else '')
             + f'\n<ul class="fee__list">{stavke}</ul>\n<a class="cds--btn cds--btn--{"primary" if i == 0 else "tertiary"}" href="#reg-forma" data-cat="{e(c["id"])}">Registruj se'
-            '<svg class="ico cds--btn__icon" width="16" height="16"><use href="#i-arrow"/></svg></a></div>')
+            '<svg class="ico cds--btn__icon" width="16" height="16"><use href="#i-arrow"/></svg></a></div></div>')
     zameni_sadrzaj(mreza, '\n'.join(kartice))
     oznaka = soup.select_one('#cene .sec-head .cds--tag__label')
     if oznaka: oznaka.string = f'Rana prijava do {pun_datum(rana, "gen")}'

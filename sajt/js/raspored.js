@@ -21,7 +21,6 @@ document.addEventListener('mine',list);
 
 /* ---------- .ics: lokalno vreme kongresa je CEST (UTC+2) ---------- */
 const z=n=>String(n).padStart(2,'0');
-/* prvi dan iz CMS-a (js/podaci.js); -2 h = letnje vreme u Beogradu (CEST), važi za kongres pre poslednje nedelje oktobra */
 const D0=((window.KONGRES&&KONGRES.kongres.datum_od)||'2027-10-13').split('-').map(Number);
 const utc=(di,hm)=>{const [h,m]=hm.split(':').map(Number);const d=new Date(Date.UTC(D0[0],D0[1]-1,D0[2]+di,h-2,m));return `${d.getUTCFullYear()}${z(d.getUTCMonth()+1)}${z(d.getUTCDate())}T${z(d.getUTCHours())}${z(d.getUTCMinutes())}00Z`};
 const icsEsc=t=>String(t).replace(/<[^>]+>/g,'').replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');

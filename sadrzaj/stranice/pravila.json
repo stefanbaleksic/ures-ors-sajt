@@ -1,0 +1,73 @@
+{
+  "id": "pravila",
+  "naslov_u_meniju": "Pravila sajta",
+  "seo_naslov": "Privatnost, kolačići i pristupačnost · UReS/ORS 2027",
+  "seo_opis": "Kako sajt kongresa postupa sa ličnim podacima, šta čuva u pregledaču, izjava o pristupačnosti (WCAG 2.2 AA) i uslovi korišćenja.",
+  "og_slika": "",
+  "heroj": {
+    "kicker": "Pravila sajta",
+    "naslov": "Vaši podaci.|I vaša *prava*.",
+    "uvod": "Kako sajt kongresa postupa sa ličnim podacima, šta čuva u vašem pregledaču i koliko je pristupačan. Nacrt teksta: pre objave ga potvrđuju UReS, ORS i Mondorama.",
+    "cinjenice": [
+      {
+        "oznaka": "kolačića za praćenje",
+        "vrednost": "0"
+      },
+      {
+        "oznaka": "ciljani nivo po WCAG 2.2",
+        "vrednost": "AA"
+      },
+      {
+        "oznaka": "rok za odgovor na zahtev",
+        "vrednost": "30 dana"
+      }
+    ]
+  },
+  "sekcije": [
+    {
+      "id": "privatnost",
+      "u_meniju": "Privatnost",
+      "kicker": "Privatnost",
+      "naslov": "Koje podatke *prikupljamo*.",
+      "uvod": "Samo ono što je potrebno da vas registrujemo, izdamo račun i sertifikat i javimo vam rokove.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "kolacici",
+      "u_meniju": "Kolačići",
+      "kicker": "Kolačići",
+      "naslov": "Bez praćenja.|Bez *reklama*.",
+      "uvod": "Sajt ne koristi analitiku ni kolačiće trećih strana, pa nema ni banera za pristanak.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "pristupacnost",
+      "u_meniju": "Pristupačnost",
+      "kicker": "Pristupačnost",
+      "naslov": "Sajt za sve *učesnike*.",
+      "uvod": "Kongres okuplja i lekare i pacijente sa reumatskim bolestima, pa je cilj usklađenost sa WCAG 2.2, nivo AA.",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "uslovi",
+      "u_meniju": "Uslovi korišćenja",
+      "kicker": "Uslovi korišćenja",
+      "naslov": "Sadržaj za *stručnu javnost*.",
+      "uvod": "",
+      "link_tekst": "",
+      "link": ""
+    },
+    {
+      "id": "impresum",
+      "u_meniju": "Impresum",
+      "kicker": "Impresum",
+      "naslov": "Ko stoji iza *sajta*.",
+      "uvod": "",
+      "link_tekst": "",
+      "link": ""
+    }
+  ]
+}
